@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Mattos Designs xLights .xmodel Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; background: #181825; color: #cdd6f4; line-height: 1.5; }
@@ -104,36 +105,47 @@
   .info-modal .modal-box .modal-body ol, .info-modal .modal-box .modal-body ul { margin: 0 0 10px 18px; padding: 0; }
   .info-modal .modal-box .modal-body li { margin-bottom: 6px; }
 
-  /* vendor theme */
-  body { background: #0b0b1a; color: #e6e8f5; zoom: 1.2; }
-  header { background: linear-gradient(180deg, #1b1245 0%, #0f1536 55%, #0b0b1a 100%); border-bottom: 3px solid #fbbf24; box-shadow: 0 6px 24px rgba(139,92,246,0.25); padding: 38px 28px 30px; }
-  header::before { width: 100%; height: 4px; background: linear-gradient(90deg, #8b5cf6, #3b82f6, #fbbf24); top: 0; }
-  header::after { width: 90px; height: 3px; background: linear-gradient(90deg, #8b5cf6, #3b82f6, #fbbf24); box-shadow: 0 0 12px rgba(251,191,36,0.5); }
-  header h1 { font-size: 32px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; background: linear-gradient(180deg, #ffffff 0%, #fbbf24 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
-  header p { color: #b4b9dc; }
-  .about-link { color: #fbbf24; border-color: rgba(251,191,36,0.6); background: rgba(251,191,36,0.08); font-weight: 600; }
-  .about-link:hover { color: #0b0b1a; background: #fbbf24; border-color: #fbbf24; }
-  fieldset { background: #14142b; border: 1px solid #2a2d5a; border-left: 4px solid #3b82f6; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
-  legend { background: linear-gradient(90deg, #8b5cf6, #3b82f6); color: #ffffff; border: none; border-radius: 4px; letter-spacing: 0.1em; font-weight: 800; }
-  label, .help, .field-tip, .chlist-header, .rgbw-cell label { color: #b4b9dc; }
-  input[type="text"], input[type="number"], textarea, select { background: #0d0d20; border-color: #33376b; color: #f1f2fb; }
-  input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
-  button { background: linear-gradient(180deg, #8b5cf6 0%, #6d3fe0 100%); color: #ffffff; border: 1px solid #fbbf24; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; box-shadow: 0 3px 10px rgba(139,92,246,0.4); }
-  button:hover { filter: brightness(1.15); box-shadow: 0 4px 14px rgba(251,191,36,0.35); }
-  button.secondary { background: #20244a; color: #e6e8f5; border: 1px solid #33376b; box-shadow: none; }
-  .preset-select { border-color: rgba(251,191,36,0.65); }
-  .head-radio { background: #0d0d20; border-color: #33376b; color: #e6e8f5; border-radius: 4px; }
-  .head-radio:hover { background: #1b1f45; }
-  .head-radio:has(input:checked) { border-color: #fbbf24; background: rgba(139,92,246,0.25); }
+  /* vendor theme: light */
+  body { background: #fbfbfb; color: #5c5c5c; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; zoom: 1.15; }
+  header { background: #ffffff; border-bottom: 1px solid #dfe3e8; box-shadow: none; padding: 30px 28px 34px; }
+  header::before, header::after { display: none; }
+  .vendor-logo { display: block; max-width: 230px; height: auto; margin: 0 auto 22px; }
+  header h1 { font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #171717; color: #171717; text-shadow: none; padding-bottom: 14px; position: relative; }
+  header h1::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 56px; height: 3px; background: #e02424; border-radius: 2px; }
+  header p { color: #5c5c5c; font-style: normal; font-size: 15px; }
+  header p.version-disclaimer, p.version-disclaimer-modal { color: #7a4b00; background: #fff6e0; border-color: #f0d28a; }
+  header p.version-disclaimer code, p.version-disclaimer-modal code { background: rgba(0,0,0,0.07); color: #232323; }
+  .about-link { color: #171717; background: #ffffff; border-color: #c9ced6; font-weight: 600; }
+  .about-link:hover { color: #ffffff; background: #232323; border-color: #232323; }
+  fieldset { background: #ffffff; border: 1px solid #dfe3e8; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  legend { background: #0b1a3a; color: #ffffff; border: none; border-radius: 3px; letter-spacing: 0.1em; font-weight: 600; padding: 4px 12px; }
+  label, .help, .field-tip, .chlist-header, .rgbw-cell label { color: #5c5c5c; }
+  label[for="presetSelect"], .orient-radios label, label[for="tiltUpsideDown"] { color: #171717 !important; }
+  p.help[style*="f9e2af"] { color: #7a4b00 !important; }
+  .orient-rec { color: #15803d !important; }
+  input[type="text"], input[type="number"], textarea, select { background: #ffffff; border-color: #c9ced6; color: #171717; }
+  input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus { border-color: #c16452; box-shadow: 0 0 0 3px rgba(193,100,82,0.2); }
+  button { background: #232323; color: #ffffff; border: 1px solid #232323; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; box-shadow: none; }
+  button:hover { background: #c16452; border-color: #c16452; filter: none; box-shadow: none; }
+  button.secondary { background: #ffffff; color: #232323; border-color: #232323; }
+  .help-btn { background: #e9ecf0; color: #232323; border: none; }
+  .help-btn:hover { background: #dfe3e8; }
+  .preset-select { border-color: #232323; }
+  .head-radio { background: #ffffff; border-color: #c9ced6; color: #171717; border-radius: 3px; }
+  .head-radio:hover { background: #f2f2f2; }
+  .head-radio:has(input:checked) { border-color: #232323; background: #f2f2f2; }
   input[type="radio"], input[type="checkbox"] { accent-color: #22c55e; }
-  summary, .pane-title, .help-btn { color: #fbbf24; }
-  pre.preview { background: #0d0d20; border-color: #2a2d5a; }
-  .modal-box { background: #14142b; border: 1px solid #2a2d5a; border-top: 4px solid #fbbf24; border-radius: 6px; }
-  .modal-box h3 { color: #fbbf24; text-transform: uppercase; letter-spacing: 0.04em; }
-  .modal-box p, .info-modal .modal-box .modal-body, .info-modal .modal-box .modal-body p { color: #d6d9ef; }
-  #orientIcon .head-body { fill: #8b5cf6; }
-  #orientIcon .beam { stroke: #fbbf24; }
-  #orientIcon .ring { fill: #20244a; stroke: #33376b; }
+  summary, .pane-title { color: #171717; }
+  pre.preview { background: #f2f2f2; border-color: #dfe3e8; color: #232323; }
+  .status { color: #15803d; }
+  .modal-box { background: #ffffff; border: 1px solid #dfe3e8; border-top: 4px solid #e02424; border-radius: 4px; }
+  .modal-box h3 { color: #171717; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+  .modal-box p, .info-modal .modal-box .modal-body, .info-modal .modal-box .modal-body p { color: #5c5c5c; }
+  .modal-box .modal-actions.confirm-actions button.secondary { background: #ffffff; color: #232323; border: 1px solid #232323; }
+  #orientIcon .ring { fill: #f2f2f2; stroke: #c9ced6; }
+  #orientIcon text { fill: #8a8f98; }
+  #orientIcon .head-body { fill: #0b1a3a; }
+  #orientIcon .beam { stroke: #e02424; }
 </style>
 </head>
 <body>
@@ -141,6 +153,7 @@
 <header>
   <a class="about-link" href="https://www.mattosdesigns.com" target="_blank" rel="noopener" aria-label="Mattos Designs website">Mattos Designs</a>
   <a class="about-link" style="right:auto; left:20px;" href="instructions-mattos-designs.html" target="_blank" rel="noopener">Instructions</a>
+  <img class="vendor-logo" src="https://mattosdesigns.com/cdn/shop/files/2026MD_loGO.png?v=1777629026&width=310" alt="Mattos Designs">
   <h1>Mattos Designs &mdash; xLights Moving Head .xmodel Builder</h1>
   <p>Generate a DMX moving-head .xmodel for your Mattos Designs fixtures, for any quantity of heads (up to 8).</p>
   <p class="version-disclaimer">Requires <b>xLights 2026.09 or newer</b> &mdash; earlier versions don't support multi-model <code>.xmodel</code> import.</p>
@@ -2031,8 +2044,8 @@ if (document.readyState === 'loading') {
         <li><b>Step 6:</b> Click <b>Generate and Download xmodel</b>.</li>
         <li>In xLights, <b>delete any existing moving head models and groups</b>, then use the <b>Import</b> icon in Layout to import your <code>.xmodel</code>.</li>
       </ol>
-      <p>Need more detail? Open the <a href="instructions-mattos-designs.html" target="_blank" rel="noopener" style="color:#fbbf24;">Instructions</a> page.</p>
-      <p>Questions about your fixtures? Visit <a href="https://www.mattosdesigns.com" target="_blank" rel="noopener" style="color:#fbbf24;">Mattos Designs</a>.</p>
+      <p>Need more detail? Open the <a href="instructions-mattos-designs.html" target="_blank" rel="noopener" style="color:#c16452;">Instructions</a> page.</p>
+      <p>Questions about your fixtures? Visit <a href="https://www.mattosdesigns.com" target="_blank" rel="noopener" style="color:#c16452;">Mattos Designs</a>.</p>
     </div>
     <div class="modal-actions">
       <button type="button" id="welcomeStartBtn">Start</button>

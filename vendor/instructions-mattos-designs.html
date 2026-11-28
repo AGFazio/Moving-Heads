@@ -4,35 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mattos Designs .xmodel Builder Instructions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0b1a; color: #e6e8f5; line-height: 1.65; zoom: 1.2; }
-  header { background: linear-gradient(180deg, #1b1245 0%, #0f1536 55%, #0b0b1a 100%); border-bottom: 3px solid #fbbf24; padding: 34px 20px 26px; text-align: center; position: relative; }
-  header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #8b5cf6, #3b82f6, #fbbf24); }
-  h1 { margin: 0; font-size: 30px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; background: linear-gradient(180deg, #fff 0%, #fbbf24 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  header p { margin: 8px 0 0; color: #b4b9dc; font-style: italic; }
-  .btn { display: inline-block; margin-top: 20px; padding: 16px 40px; font-size: 18px !important; border-radius: 6px !important; box-shadow: 0 4px 16px rgba(139,92,246,0.5); background: linear-gradient(180deg, #8b5cf6 0%, #6d3fe0 100%); color: #fff; border: 1px solid #fbbf24; border-radius: 4px; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 13px; }
-  main { max-width: 820px; margin: 0 auto; padding: 26px 20px 50px; }
-  .card { background: #14142b; border: 1px solid #2a2d5a; border-left: 4px solid #3b82f6; border-radius: 6px; padding: 18px 22px; margin: 0 0 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
-  .tag { display: inline-block; background: linear-gradient(90deg, #8b5cf6, #3b82f6); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 12px; border-radius: 4px; margin-bottom: 10px; }
-  h2 { margin: 0 0 8px; font-size: 18px; color: #fbbf24; }
-  p { margin: 0 0 10px; color: #d6d9ef; }
-  ul, ol { margin: 0 0 10px 20px; padding: 0; color: #d6d9ef; }
+  body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fbfbfb; color: #5c5c5c; line-height: 1.7; zoom: 1.15; }
+  header { background: #ffffff; border-bottom: 1px solid #dfe3e8; padding: 30px 20px 34px; text-align: center; }
+  .logo { display: block; max-width: 230px; height: auto; margin: 0 auto 22px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #171717; padding-bottom: 14px; position: relative; }
+  h1::after, h2::after { content: ""; position: absolute; bottom: 0; width: 56px; height: 3px; background: #e02424; border-radius: 2px; }
+  h1::after { left: 50%; transform: translateX(-50%); }
+  h2::after { left: 0; }
+  header p { margin: 14px 0 0; color: #5c5c5c; font-size: 17px; }
+  .btn { display: inline-block; margin-top: 22px; padding: 16px 40px; background: #232323; color: #ffffff; border: 1px solid #232323; border-radius: 3px; text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 16px; }
+  .btn:hover { background: #c16452; border-color: #c16452; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  nav.jump a { padding: 6px 14px; border: 1px solid #dfe3e8; border-radius: 999px; font-size: 13px; color: #232323; text-decoration: none; background: #ffffff; }
+  nav.jump a:hover { border-color: #c16452; color: #c16452; }
+  main { max-width: 820px; margin: 0 auto; padding: 10px 20px 50px; }
+  .card { border-top: 1px solid #dfe3e8; padding: 30px 0 12px; scroll-margin-top: 12px; }
+  .card:first-child { border-top: 0; }
+  .tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c16452; margin-bottom: 6px; }
+  h2 { margin: 0 0 14px; font-size: 22px; font-weight: 600; text-transform: uppercase; color: #171717; padding-bottom: 12px; position: relative; }
+  p, ul, ol { color: #5c5c5c; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px 20px; padding: 0; }
   li { margin-bottom: 5px; }
-  code { background: rgba(0,0,0,0.35); padding: 1px 6px; border-radius: 3px; font-size: 0.92em; color: #f5e7ff; }
-  .warn { border-left-color: #fbbf24; background: rgba(251,191,36,0.07); }
-  a { color: #fbbf24; }
+  b { color: #171717; }
+  code { background: #f2f2f2; color: #232323; padding: 1px 6px; border-radius: 3px; font-size: 0.92em; }
+  .card.warn { background: #fff6e0; border: 1px solid #f0d28a; border-left: 4px solid #e02424; border-radius: 4px; padding: 22px 24px 14px; margin: 26px 0 8px; }
+  a { color: #c16452; }
+  footer { background: #0b1a3a; color: #ffffff; text-align: center; padding: 26px 20px; }
+  footer a { color: #ffffff; }
 </style>
 </head>
 <body>
 <header>
+  <img class="logo" src="https://mattosdesigns.com/cdn/shop/files/2026MD_loGO.png?v=1777629026&width=310" alt="Mattos Designs">
   <h1>Mattos Designs Builder Instructions</h1>
   <p>Create xLights moving head models for your Mattos Designs fixtures in six steps.</p>
   <a class="btn" href="xmodel-builder-mattos-designs.html">Open the Builder</a>
+  <nav class="jump"><a href="#before-you-start">Before you start</a><a href="#step-1">Step 1</a><a href="#step-2">Step 2</a><a href="#step-3">Step 3</a><a href="#step-4">Step 4</a><a href="#step-5">Step 5</a><a href="#step-6">Step 6</a><a href="#then-in-xlights">Then, in xLights</a></nav>
 </header>
 <main>
 
-  <div class="card warn">
+  <div class="card warn" id="before-you-start">
     <span class="tag">Before you start</span>
     <h2>Delete your existing moving head models</h2>
     <p><b>In xLights, delete all existing moving head models and groups before importing new ones.</b> Leftovers will conflict with the new import and break the way the heads work. This includes:</p>
@@ -44,19 +59,19 @@
     <p>You also need <b>xLights 2026.09 or newer</b>. Earlier versions can't import multi-model <code>.xmodel</code> files.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-1">
     <span class="tag">Step 1</span>
     <h2>Fixture</h2>
     <p>Choose your Mattos Designs moving head from the dropdown. Its channel layout, motor settings and colors load automatically. There is nothing else to enter.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-2">
     <span class="tag">Step 2</span>
     <h2>Model</h2>
     <p>Pick the <b>Quantity of heads</b>, from 1 to 8. This is how many heads will be added to your layout. The limit of 8 comes from the xLights <i>Advanced Moving Head</i> effect, which supports at most 8 fixtures at a time.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-3">
     <span class="tag">Step 3</span>
     <h2>String Groups</h2>
     <p>String Groups let you control one function (such as Dimmer) on every head from a single place.</p>
@@ -66,29 +81,29 @@
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-4">
     <span class="tag">Step 4</span>
     <h2>Pan motor parameters</h2>
     <ul>
       <li><b>Pan Direction</b> is already set for your fixture. If you want to double-check it, click the <b>?</b> button for the test.</li>
       <li><b>Head orientation at rest</b>: choose which way the head points when powered on, as seen from in front of the stage (Right, Left, Front or Back). The picture rotates to match your choice.</li>
-      <li>Options marked <span style="color:#22c55e;">(Recommended Position)</span> suit your fixture's pan direction. Grayed-out options aren't recommended.</li>
+      <li>Options marked <span style="color:#15803d;">(Recommended Position)</span> suit your fixture's pan direction. Grayed-out options aren't recommended.</li>
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-5">
     <span class="tag">Step 5</span>
     <h2>Tilt motor parameters</h2>
     <p>Tick <b>Mount &rarr; Upside Down</b> if your fixtures are hung upside down (for example from a truss or roof). Leave it unticked for heads sitting on the ground.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="step-6">
     <span class="tag">Step 6</span>
     <h2>Output</h2>
     <p>Click <b>Generate and Download xmodel</b>. A file named like <code>4 heads MH.xmodel</code> is saved to your Downloads folder.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="then-in-xlights">
     <span class="tag">Then, in xLights</span>
     <h2>Import your heads</h2>
     <ol>
@@ -99,5 +114,6 @@
   </div>
 
 </main>
+<footer>Questions about your fixtures? Visit <a href="https://www.mattosdesigns.com" target="_blank" rel="noopener">Mattos Designs</a>.</footer>
 </body>
 </html>

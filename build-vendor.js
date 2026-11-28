@@ -12,6 +12,8 @@ if (!args.vendor || !args.match) {
 }
 
 const root = __dirname;
+const light = args.theme === 'light';
+const linkColor = light ? '#c16452' : (args.gold || '#fbbf24');
 const re = new RegExp(args.match, 'i');
 const slug = args.vendor.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const out = args.out || path.join(root, 'vendor', 'xmodel-builder-' + slug + '.html');
@@ -32,7 +34,7 @@ function replaceRegex(label, rx, to) {
 }
 
 const vendor = args.vendor;
-const vendorLink = args.url ? '<a href="' + args.url + '" target="_blank" rel="noopener" style="color:' + (args.gold || '#fbbf24') + ';">' + vendor + '</a>' : vendor;
+const vendorLink = args.url ? '<a href="' + args.url + '" target="_blank" rel="noopener" style="color:' + linkColor + ';">' + vendor + '</a>' : vendor;
 
 // 1. Baked-in preset list -> vendor fixtures only
 replaceRegex('BUILTIN_PRESETS array', /let BUILTIN_PRESETS = \[[\s\S]*?\n\];/, () => 'let BUILTIN_PRESETS = ' + JSON.stringify(presets, null, 2) + ';\nconst VENDOR_MATCH = new RegExp(' + JSON.stringify(args.match) + ', "i");');
@@ -58,7 +60,7 @@ const blue = args.blue || '#3b82f6';
 const gold = args.gold || '#fbbf24';
 const rgbOf = c => c.replace('#', '').match(/../g).map(h => parseInt(h, 16)).join(',');
 const pr = rgbOf(purple), bl = rgbOf(blue), go = rgbOf(gold);
-const theme = `
+const darkTheme = `
   /* vendor theme */
   body { background: #0b0b1a; color: #e6e8f5; zoom: ${args.scale || 1.2}; }
   header { background: linear-gradient(180deg, #1b1245 0%, #0f1536 55%, #0b0b1a 100%); border-bottom: 3px solid ${gold}; box-shadow: 0 6px 24px rgba(${pr},0.25); padding: 38px 28px 30px; }
@@ -90,6 +92,51 @@ const theme = `
   #orientIcon .beam { stroke: ${gold}; }
   #orientIcon .ring { fill: #20244a; stroke: #33376b; }
 `;
+const lightTheme = `
+  /* vendor theme: light */
+  body { background: #fbfbfb; color: #5c5c5c; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; zoom: ${args.scale || 1.15}; }
+  header { background: #ffffff; border-bottom: 1px solid #dfe3e8; box-shadow: none; padding: 30px 28px 34px; }
+  header::before, header::after { display: none; }
+  .vendor-logo { display: block; max-width: 230px; height: auto; margin: 0 auto 22px; }
+  header h1 { font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #171717; color: #171717; text-shadow: none; padding-bottom: 14px; position: relative; }
+  header h1::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 56px; height: 3px; background: #e02424; border-radius: 2px; }
+  header p { color: #5c5c5c; font-style: normal; font-size: 15px; }
+  header p.version-disclaimer, p.version-disclaimer-modal { color: #7a4b00; background: #fff6e0; border-color: #f0d28a; }
+  header p.version-disclaimer code, p.version-disclaimer-modal code { background: rgba(0,0,0,0.07); color: #232323; }
+  .about-link { color: #171717; background: #ffffff; border-color: #c9ced6; font-weight: 600; }
+  .about-link:hover { color: #ffffff; background: #232323; border-color: #232323; }
+  fieldset { background: #ffffff; border: 1px solid #dfe3e8; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  legend { background: #0b1a3a; color: #ffffff; border: none; border-radius: 3px; letter-spacing: 0.1em; font-weight: 600; padding: 4px 12px; }
+  label, .help, .field-tip, .chlist-header, .rgbw-cell label { color: #5c5c5c; }
+  label[for="presetSelect"], .orient-radios label, label[for="tiltUpsideDown"] { color: #171717 !important; }
+  p.help[style*="f9e2af"] { color: #7a4b00 !important; }
+  .orient-rec { color: #15803d !important; }
+  input[type="text"], input[type="number"], textarea, select { background: #ffffff; border-color: #c9ced6; color: #171717; }
+  input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus { border-color: #c16452; box-shadow: 0 0 0 3px rgba(193,100,82,0.2); }
+  button { background: #232323; color: #ffffff; border: 1px solid #232323; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; box-shadow: none; }
+  button:hover { background: #c16452; border-color: #c16452; filter: none; box-shadow: none; }
+  button.secondary { background: #ffffff; color: #232323; border-color: #232323; }
+  .help-btn { background: #e9ecf0; color: #232323; border: none; }
+  .help-btn:hover { background: #dfe3e8; }
+  .preset-select { border-color: #232323; }
+  .head-radio { background: #ffffff; border-color: #c9ced6; color: #171717; border-radius: 3px; }
+  .head-radio:hover { background: #f2f2f2; }
+  .head-radio:has(input:checked) { border-color: #232323; background: #f2f2f2; }
+  input[type="radio"], input[type="checkbox"] { accent-color: ${args.green || '#22c55e'}; }
+  summary, .pane-title { color: #171717; }
+  pre.preview { background: #f2f2f2; border-color: #dfe3e8; color: #232323; }
+  .status { color: #15803d; }
+  .modal-box { background: #ffffff; border: 1px solid #dfe3e8; border-top: 4px solid #e02424; border-radius: 4px; }
+  .modal-box h3 { color: #171717; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+  .modal-box p, .info-modal .modal-box .modal-body, .info-modal .modal-box .modal-body p { color: #5c5c5c; }
+  .modal-box .modal-actions.confirm-actions button.secondary { background: #ffffff; color: #232323; border: 1px solid #232323; }
+  #orientIcon .ring { fill: #f2f2f2; stroke: #c9ced6; }
+  #orientIcon text { fill: #8a8f98; }
+  #orientIcon .head-body { fill: #0b1a3a; }
+  #orientIcon .beam { stroke: #e02424; }
+`;
+const theme = light ? lightTheme : darkTheme;
+if (light) replaceOnce('inter font', '<style>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n<style>');
 replaceOnce('theme injection point', '</style>', theme + '</style>');
 
 // 4. Preset-only: hide the "Add new Moving Head" option and catalog wording
@@ -108,7 +155,7 @@ const steps = ['Fixture', 'Model', 'String Groups', 'Pan motor parameters', 'Til
 steps.forEach((name, i) => replaceOnce('legend ' + name, '<legend>' + name + '</legend>', '<legend>Step ' + (i + 1) + ' &middot; ' + name + '</legend>'));
 
 const instrFile = 'instructions-' + slug + '.html';
-replaceOnce('header open', '  <h1>', '  <a class="about-link" style="right:auto; left:20px;" href="' + instrFile + '" target="_blank" rel="noopener">Instructions</a>\n  <h1>');
+replaceOnce('header open', '  <h1>', '  <a class="about-link" style="right:auto; left:20px;" href="' + instrFile + '" target="_blank" rel="noopener">Instructions</a>\n' + (light && args.logo ? '  <img class="vendor-logo" src="' + args.logo + '" alt="' + vendor + '">\n' : '') + '  <h1>');
 replaceRegex('welcome quick start', /<p><b>Quick start:<\/b><\/p>\s*<ol>[\s\S]*?<\/ol>/,
   '<p><b>Quick start:</b></p>\n      <ol>\n' +
   '        <li><b>Step 1:</b> Choose your ' + vendor + ' Moving Head.</li>\n' +
@@ -118,9 +165,9 @@ replaceRegex('welcome quick start', /<p><b>Quick start:<\/b><\/p>\s*<ol>[\s\S]*?
   '        <li><b>Step 5:</b> Tick <b>Upside Down</b> if the heads are hung upside down.</li>\n' +
   '        <li><b>Step 6:</b> Click <b>Generate and Download xmodel</b>.</li>\n' +
   '        <li>In xLights, <b>delete any existing moving head models and groups</b>, then use the <b>Import</b> icon in Layout to import your <code>.xmodel</code>.</li>\n' +
-  '      </ol>\n      <p>Need more detail? Open the <a href="' + instrFile + '" target="_blank" rel="noopener" style="color:' + gold + ';">Instructions</a> page.</p>');
+  '      </ol>\n      <p>Need more detail? Open the <a href="' + instrFile + '" target="_blank" rel="noopener" style="color:' + linkColor + ';">Instructions</a> page.</p>');
 
-const instr = `<!DOCTYPE html>
+let instr = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -224,6 +271,61 @@ const instr = `<!DOCTYPE html>
 </body>
 </html>
 `;
+// Instructions page: section ids + jump links + footer (+ light theme and logo)
+const jumpItems = [];
+instr = instr.replace(/<div class="card( warn)?">(\s*)<span class="tag">([^<]+)<\/span>/g, (m, warn, ws, tag) => {
+  const id = tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  jumpItems.push('<a href="#' + id + '">' + tag + '</a>');
+  return '<div class="card' + (warn || '') + '" id="' + id + '">' + ws + '<span class="tag">' + tag + '</span>';
+});
+const navHtml = '<nav class="jump">' + jumpItems.join('') + '</nav>';
+const footerHtml = '<footer>' + (args.url ? 'Questions about your fixtures? Visit <a href="' + args.url + '" target="_blank" rel="noopener">' + vendor + '</a>.' : vendor) + '</footer>\n';
+instr = instr.replace('Open the Builder</a>', () => 'Open the Builder</a>\n  ' + navHtml);
+instr = instr.replace('</body>', () => footerHtml + '</body>');
+const lightInstrCss = `
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fbfbfb; color: #5c5c5c; line-height: 1.7; zoom: ${args.scale || 1.15}; }
+  header { background: #ffffff; border-bottom: 1px solid #dfe3e8; padding: 30px 20px 34px; text-align: center; }
+  .logo { display: block; max-width: 230px; height: auto; margin: 0 auto 22px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #171717; padding-bottom: 14px; position: relative; }
+  h1::after, h2::after { content: ""; position: absolute; bottom: 0; width: 56px; height: 3px; background: #e02424; border-radius: 2px; }
+  h1::after { left: 50%; transform: translateX(-50%); }
+  h2::after { left: 0; }
+  header p { margin: 14px 0 0; color: #5c5c5c; font-size: 17px; }
+  .btn { display: inline-block; margin-top: 22px; padding: 16px 40px; background: #232323; color: #ffffff; border: 1px solid #232323; border-radius: 3px; text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 16px; }
+  .btn:hover { background: #c16452; border-color: #c16452; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  nav.jump a { padding: 6px 14px; border: 1px solid #dfe3e8; border-radius: 999px; font-size: 13px; color: #232323; text-decoration: none; background: #ffffff; }
+  nav.jump a:hover { border-color: #c16452; color: #c16452; }
+  main { max-width: 820px; margin: 0 auto; padding: 10px 20px 50px; }
+  .card { border-top: 1px solid #dfe3e8; padding: 30px 0 12px; scroll-margin-top: 12px; }
+  .card:first-child { border-top: 0; }
+  .tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #c16452; margin-bottom: 6px; }
+  h2 { margin: 0 0 14px; font-size: 22px; font-weight: 600; text-transform: uppercase; color: #171717; padding-bottom: 12px; position: relative; }
+  p, ul, ol { color: #5c5c5c; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px 20px; padding: 0; }
+  li { margin-bottom: 5px; }
+  b { color: #171717; }
+  code { background: #f2f2f2; color: #232323; padding: 1px 6px; border-radius: 3px; font-size: 0.92em; }
+  .card.warn { background: #fff6e0; border: 1px solid #f0d28a; border-left: 4px solid #e02424; border-radius: 4px; padding: 22px 24px 14px; margin: 26px 0 8px; }
+  a { color: #c16452; }
+  footer { background: #0b1a3a; color: #ffffff; text-align: center; padding: 26px 20px; }
+  footer a { color: #ffffff; }
+`;
+const darkNavCss = `
+  nav.jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  nav.jump a { padding: 5px 12px; border: 1px solid #33376b; border-radius: 999px; font-size: 12px; color: ${gold}; text-decoration: none; }
+  footer { text-align: center; padding: 20px; border-top: 1px solid #2a2d5a; color: #b4b9dc; font-size: 14px; }
+`;
+if (light) {
+  instr = instr.replace(/<style>[\s\S]*?<\/style>/, () => '<style>' + lightInstrCss + '</style>');
+  instr = instr.replace('<link', '<link').replace('</title>', () => '</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">');
+  if (args.logo) instr = instr.replace('<header>\n', () => '<header>\n  <img class="logo" src="' + args.logo + '" alt="' + vendor + '">\n');
+  instr = instr.split('#22c55e').join('#15803d');
+} else {
+  instr = instr.replace('</style>', () => darkNavCss + '</style>');
+}
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(path.join(path.dirname(out), instrFile), instr, 'utf8');
 console.log('Wrote ' + path.join(path.dirname(out), instrFile));
