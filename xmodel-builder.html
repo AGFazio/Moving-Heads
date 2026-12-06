@@ -672,6 +672,21 @@ let BUILTIN_PRESETS = [
     ],
     rgbw: { red:0, green:0, blue:0, white:0 },
   },
+  {
+    name: 'Mattos 300W LED 14ch',
+    channels: ['Pan / X-axis / Horizontal', 'Tilt / Y-axis / Vertical', 'Pan Fine', 'Tilt Fine', 'Pan & Tilt Speed', 'Dimmer / Intensity', 'Shutter / Strobe', 'Color', 'Gobo', 'Gobo Rotate', 'Prism 1', 'Prism Rotate 1', 'Focus', 'Lamp / Reset'],
+    pan_motor:  { min_limit:-180, max_limit:180, range_of_motion:540, reverse:1, orient_home:270, orient_zero:0 },
+    tilt_motor: { min_limit:-180, max_limit:180, range_of_motion:270, reverse:0, orient_home:135, orient_zero:45 },
+    color_type: 'wheel',
+    color_wheel: [
+      { color:'#ffffff', dmx:'1' }, { color:'#ff0000', dmx:'10' }, { color:'#00ff00', dmx:'15' },
+      { color:'#0000ff', dmx:'22' }, { color:'#ffff00', dmx:'25' }, { color:'#ff00ff', dmx:'33' },
+      { color:'#90ee90', dmx:'38' }, { color:'#001870', dmx:'40' }, { color:'#ff8fda', dmx:'50' },
+      { color:'#ff4000', dmx:'55' }, { color:'#00ffff', dmx:'65' }, { color:'#c2c2ff', dmx:'72' },
+      { color:'#c2a4f9', dmx:'80' }, { color:'#ffffff', dmx:'87' },
+    ],
+    rgbw: { red:9, green:0, blue:0, white:0 },
+  },
 ];
 
 
