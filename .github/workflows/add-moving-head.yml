@@ -42,12 +42,18 @@ jobs:
                   f.write("status=bad_json\n")
               sys.exit(1)
 
-          name = entry.get("name", "").strip()
+          # The name ends up in a commit message, comments and an email, so keep it to one
+          # short line of printable text.
+          name = entry.get("name", "") if isinstance(entry, dict) else ""
+          name = name if isinstance(name, str) else ""
+          name = " ".join("".join(c if c.isprintable() else " " for c in name).split())[:80].strip()
           if not name:
               print("::error::JSON block has no 'name' field.")
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                   f.write("status=no_name\n")
               sys.exit(1)
+
+          entry["name"] = name
 
           # ── Update moving_heads_channel_types.json ──────────────────────────
           with open("moving_heads_channel_types.json", encoding="utf-8") as f:
@@ -69,41 +75,14 @@ jobs:
               f.write("\n")
 
           # ── Update BUILTIN_PRESETS in xmodel-builder.html ───────────────────
-          def sq(s):
-              return "'" + str(s).replace("\\", "\\\\").replace("'", "\\'") + "'"
-
-          def motor(m):
-              parts = [
-                  f"min_limit:{m['min_limit']}",
-                  f"max_limit:{m['max_limit']}",
-                  f"range_of_motion:{m['range_of_motion']}",
-                  f"reverse:{m['reverse']}",
-                  f"orient_home:{m['orient_home']}",
-              ]
-              if "orient_zero" in m:
-                  parts.append(f"orient_zero:{m['orient_zero']}")
-              return "{ " + ", ".join(parts) + " }"
-
+          # Every field is written as JSON, so new preset fields carry over and text from an
+          # issue can't break out of the script block.
           def entry_to_js(e):
-              lines = ["  {"]
-              lines.append(f"    name: {sq(e['name'])},")
-              lines.append("    channels: [" + ", ".join(sq(c) for c in e["channels"]) + "],")
-              lines.append(f"    pan_motor:  {motor(e['pan_motor'])},")
-              lines.append(f"    tilt_motor: {motor(e['tilt_motor'])},")
-              if e.get("color_type"):
-                  lines.append(f"    color_type: {sq(e['color_type'])},")
-              if e.get("color_wheel"):
-                  lines.append("    color_wheel: [")
-                  items = [f"{{ color:{sq(w['color'])}, dmx:{sq(str(w['dmx']))} }}"
-                           for w in e["color_wheel"]]
-                  for i in range(0, len(items), 3):
-                      lines.append("      " + ", ".join(items[i:i+3]) + ",")
-                  lines.append("    ],")
-              if e.get("rgbw") is not None:
-                  r = e["rgbw"]
-                  lines.append(f"    rgbw: {{ red:{r['red']}, green:{r['green']}, blue:{r['blue']}, white:{r['white']} }},")
-              lines.append("  },")
-              return "\n".join(lines)
+              def js(v):
+                  return (json.dumps(v, ensure_ascii=False).replace("<", "\\u003c")
+                          .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+              lines = [f"    {js(k)}: {js(v)}," for k, v in e.items()]
+              return "\n".join(["  {"] + lines + ["  },"])
 
           HTML_FILE = "xmodel-builder.html"
           MARKER = "];\n\n\n/* ===================== State ===================== */"
@@ -129,23 +108,30 @@ jobs:
 
       - name: Commit and push
         if: steps.merge.outputs.status == 'added'
+        # Text from an issue must only reach scripts through env, never pasted into
+        # the script as an expression, where it would be run as code.
+        env:
+          HEAD_NAME: ${{ steps.merge.outputs.name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add moving_heads_channel_types.json xmodel-builder.html
-          git commit -m "feat: add '${{ steps.merge.outputs.name }}' (issue #${{ github.event.issue.number }})"
+          git commit -m "feat: add '$HEAD_NAME' (issue #$ISSUE_NUMBER)"
           git push
 
       - name: Comment and close — success
         if: steps.merge.outputs.status == 'added'
         uses: actions/github-script@v9
+        env:
+          HEAD_NAME: ${{ steps.merge.outputs.name }}
         with:
           script: |
             await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: `✅ Moving Head added Automagically\n\n**${{ steps.merge.outputs.name }}** has been appended to \`moving_heads_channel_types.json\` and committed to main.`
+              body: `✅ Moving Head added Automagically\n\n**${process.env.HEAD_NAME}** has been appended to \`moving_heads_channel_types.json\` and committed to main.`
             });
             await github.rest.issues.update({
               issue_number: context.issue.number,
@@ -179,13 +165,15 @@ jobs:
       - name: Comment — duplicate
         if: steps.merge.outputs.status == 'duplicate'
         uses: actions/github-script@v9
+        env:
+          HEAD_NAME: ${{ steps.merge.outputs.name }}
         with:
           script: |
             github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: `ℹ️ **${{ steps.merge.outputs.name }}** already exists in \`moving_heads_channel_types.json\` — no changes made.`
+              body: `ℹ️ **${process.env.HEAD_NAME}** already exists in \`moving_heads_channel_types.json\` — no changes made.`
             })
 
       - name: Comment — parse error
