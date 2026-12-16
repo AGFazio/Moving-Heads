@@ -1085,19 +1085,19 @@
           "dmx": "100"
         },
         {
-          "color": "#03138c",
+          "color": "#f9c8ad",
           "dmx": "110"
         },
         {
-          "color": "#fffb94",
+          "color": "#d8b4b8",
           "dmx": "120"
         },
         {
-          "color": "#8f8f8f",
+          "color": "#ffd2a1",
           "dmx": "130"
         },
         {
-          "color": "#ffffff",
+          "color": "#8cc0da",
           "dmx": "140"
         }
       ],
@@ -1106,6 +1106,248 @@
         "green": 0,
         "blue": 0,
         "white": 0
+      },
+      "features": {
+        "frost": {
+          "min": 127,
+          "max": 128,
+          "from": 0,
+          "to": 100
+        },
+        "shutter": {
+          "on": 255,
+          "open": 1,
+          "ranges": [
+            {
+              "type": "Closed",
+              "min": 0,
+              "max": 3,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Strobe",
+              "min": 4,
+              "max": 103,
+              "from": 0.5,
+              "to": 20
+            },
+            {
+              "type": "Open",
+              "min": 104,
+              "max": 107,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Pulse",
+              "min": 108,
+              "max": 207,
+              "from": 0.5,
+              "to": 20
+            },
+            {
+              "type": "Open",
+              "min": 208,
+              "max": 212,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Random",
+              "min": 213,
+              "max": 251,
+              "from": 0.5,
+              "to": 20
+            },
+            {
+              "type": "Open",
+              "min": 252,
+              "max": 255,
+              "from": 0,
+              "to": 0
+            }
+          ]
+        },
+        "gobo1": {
+          "slots": [
+            {
+              "name": "Open",
+              "image": "builtin:Open",
+              "min": 0,
+              "max": 4
+            },
+            {
+              "name": "Gobo 1",
+              "image": "builtin:Dots",
+              "min": 5,
+              "max": 9
+            },
+            {
+              "name": "Gobo 2",
+              "image": "builtin:Star",
+              "min": 10,
+              "max": 14
+            },
+            {
+              "name": "Gobo 3",
+              "image": "builtin:Breakup",
+              "min": 15,
+              "max": 19
+            },
+            {
+              "name": "Gobo 4",
+              "image": "builtin:Spiral",
+              "min": 20,
+              "max": 24
+            },
+            {
+              "name": "Gobo 5",
+              "image": "builtin:Lines",
+              "min": 25,
+              "max": 29
+            },
+            {
+              "name": "Gobo 6",
+              "image": "builtin:Triangle",
+              "min": 30,
+              "max": 34
+            },
+            {
+              "name": "Gobo 7",
+              "image": "builtin:Ring",
+              "min": 35,
+              "max": 39
+            },
+            {
+              "name": "Gobo 8",
+              "image": "builtin:Flower",
+              "min": 40,
+              "max": 44
+            },
+            {
+              "name": "Gobo 9",
+              "image": "builtin:Bubbles",
+              "min": 45,
+              "max": 49
+            },
+            {
+              "name": "Gobo 10",
+              "image": "builtin:Vortex",
+              "min": 50,
+              "max": 54
+            },
+            {
+              "name": "Gobo 11",
+              "image": "builtin:Rays",
+              "min": 55,
+              "max": 59
+            },
+            {
+              "name": "Gobo 12",
+              "image": "builtin:Tunnel",
+              "min": 60,
+              "max": 64
+            },
+            {
+              "name": "Gobo 13",
+              "image": "builtin:Cross",
+              "min": 65,
+              "max": 69
+            },
+            {
+              "name": "Gobo 14",
+              "image": "builtin:Trefoil",
+              "min": 70,
+              "max": 74
+            },
+            {
+              "name": "Gobo 15",
+              "image": "builtin:Water",
+              "min": 75,
+              "max": 79
+            },
+            {
+              "name": "Gobo 16",
+              "image": "builtin:Wave",
+              "min": 80,
+              "max": 84
+            },
+            {
+              "name": "Gobo 17",
+              "image": "builtin:Flames",
+              "min": 85,
+              "max": 89
+            }
+          ],
+          "shakes": [],
+          "rotations": []
+        },
+        "prism": {
+          "slots": [
+            {
+              "name": "Off",
+              "facets": 0,
+              "linear": false,
+              "min": 0,
+              "max": 127
+            },
+            {
+              "name": "16-Facet Prism",
+              "facets": 16,
+              "linear": false,
+              "min": 128,
+              "max": 255
+            }
+          ],
+          "rotations": [
+            {
+              "type": "Index",
+              "min": 0,
+              "max": 127,
+              "from": 0,
+              "to": 360
+            },
+            {
+              "type": "Spin",
+              "min": 128,
+              "max": 190,
+              "from": -60,
+              "to": -1
+            },
+            {
+              "type": "Stop",
+              "min": 191,
+              "max": 192,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Spin",
+              "min": 193,
+              "max": 255,
+              "from": 1,
+              "to": 60
+            }
+          ]
+        },
+        "wheel": {
+          "split": true,
+          "scrolls": [
+            {
+              "min": 150,
+              "max": 190,
+              "from": -30,
+              "to": -1
+            },
+            {
+              "min": 191,
+              "max": 255,
+              "from": 1,
+              "to": 30
+            }
+          ]
+        }
       }
     },
     {
@@ -1125,7 +1367,7 @@
         "Prism Rotate 2",
         "Frost",
         "Focus",
-        "Blank",
+        "Focus Fine",
         "Shutter / Strobe",
         "Dimmer / Intensity",
         "Blank",
@@ -1216,6 +1458,347 @@
         "green": 0,
         "blue": 0,
         "white": 0
+      },
+      "features": {
+        "frost": {
+          "min": 127,
+          "max": 128,
+          "from": 0,
+          "to": 100
+        },
+        "shutter": {
+          "on": 255,
+          "open": 1,
+          "ranges": [
+            {
+              "type": "Closed",
+              "min": 0,
+              "max": 3,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Strobe",
+              "min": 4,
+              "max": 103,
+              "from": 0.5,
+              "to": 13
+            },
+            {
+              "type": "Open",
+              "min": 104,
+              "max": 107,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Pulse",
+              "min": 108,
+              "max": 207,
+              "from": 0.5,
+              "to": 13
+            },
+            {
+              "type": "Open",
+              "min": 208,
+              "max": 212,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Random",
+              "min": 213,
+              "max": 251,
+              "from": 0.5,
+              "to": 13
+            },
+            {
+              "type": "Open",
+              "min": 252,
+              "max": 255,
+              "from": 0,
+              "to": 0
+            }
+          ]
+        },
+        "gobo1": {
+          "slots": [
+            {
+              "name": "Open",
+              "image": "builtin:Open",
+              "min": 0,
+              "max": 3
+            },
+            {
+              "name": "Gobo 1",
+              "image": "builtin:Dots",
+              "min": 4,
+              "max": 7
+            },
+            {
+              "name": "Gobo 2",
+              "image": "builtin:Star",
+              "min": 8,
+              "max": 11
+            },
+            {
+              "name": "Gobo 3",
+              "image": "builtin:Breakup",
+              "min": 12,
+              "max": 15
+            },
+            {
+              "name": "Gobo 4",
+              "image": "builtin:Spiral",
+              "min": 16,
+              "max": 19
+            },
+            {
+              "name": "Gobo 5",
+              "image": "builtin:Lines",
+              "min": 20,
+              "max": 23
+            },
+            {
+              "name": "Gobo 6",
+              "image": "builtin:Triangle",
+              "min": 24,
+              "max": 27
+            },
+            {
+              "name": "Gobo 7",
+              "image": "builtin:Ring",
+              "min": 28,
+              "max": 31
+            },
+            {
+              "name": "Gobo 8",
+              "image": "builtin:Flower",
+              "min": 32,
+              "max": 35
+            },
+            {
+              "name": "Gobo 9",
+              "image": "builtin:Bubbles",
+              "min": 36,
+              "max": 39
+            },
+            {
+              "name": "Gobo 10",
+              "image": "builtin:Vortex",
+              "min": 40,
+              "max": 43
+            },
+            {
+              "name": "Gobo 11",
+              "image": "builtin:Rays",
+              "min": 44,
+              "max": 47
+            },
+            {
+              "name": "Gobo 12",
+              "image": "builtin:Tunnel",
+              "min": 48,
+              "max": 51
+            },
+            {
+              "name": "Gobo 13",
+              "image": "builtin:Cross",
+              "min": 52,
+              "max": 55
+            },
+            {
+              "name": "Gobo 14",
+              "image": "builtin:Trefoil",
+              "min": 56,
+              "max": 59
+            },
+            {
+              "name": "Gobo 15",
+              "image": "builtin:Water",
+              "min": 60,
+              "max": 63
+            },
+            {
+              "name": "Gobo 16",
+              "image": "builtin:Wave",
+              "min": 64,
+              "max": 67
+            },
+            {
+              "name": "Gobo 17",
+              "image": "builtin:Flames",
+              "min": 68,
+              "max": 71
+            }
+          ],
+          "shakes": [
+            {
+              "slot": 2,
+              "min": 160,
+              "max": 166,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 3,
+              "min": 167,
+              "max": 172,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 4,
+              "min": 173,
+              "max": 179,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 5,
+              "min": 180,
+              "max": 185,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 6,
+              "min": 186,
+              "max": 191,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 7,
+              "min": 192,
+              "max": 198,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 8,
+              "min": 199,
+              "max": 204,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 9,
+              "min": 205,
+              "max": 211,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 10,
+              "min": 212,
+              "max": 217,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 11,
+              "min": 218,
+              "max": 223,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 12,
+              "min": 224,
+              "max": 230,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 13,
+              "min": 231,
+              "max": 236,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 14,
+              "min": 237,
+              "max": 243,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 15,
+              "min": 244,
+              "max": 249,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 16,
+              "min": 250,
+              "max": 255,
+              "from": 1,
+              "to": 10
+            }
+          ],
+          "rotations": []
+        },
+        "prism": {
+          "slots": [
+            {
+              "name": "Off",
+              "facets": 0,
+              "linear": false,
+              "min": 0,
+              "max": 31
+            },
+            {
+              "name": "8-Facet Prism",
+              "facets": 8,
+              "linear": false,
+              "min": 32,
+              "max": 255
+            }
+          ],
+          "rotations": [
+            {
+              "type": "Index",
+              "min": 0,
+              "max": 127,
+              "from": 0,
+              "to": 360
+            },
+            {
+              "type": "Spin",
+              "min": 128,
+              "max": 191,
+              "from": 1,
+              "to": 60
+            },
+            {
+              "type": "Spin",
+              "min": 192,
+              "max": 255,
+              "from": -1,
+              "to": -60
+            }
+          ]
+        },
+        "wheel": {
+          "split": false,
+          "scrolls": [
+            {
+              "min": 128,
+              "max": 189,
+              "from": -30,
+              "to": -1
+            },
+            {
+              "min": 194,
+              "max": 255,
+              "from": 1,
+              "to": 30
+            }
+          ]
+        }
       }
     },
     {
@@ -1301,6 +1884,10 @@
         {
           "color": "#4229ff",
           "dmx": "100"
+        },
+        {
+          "color": "#f5c04d",
+          "dmx": "110"
         }
       ],
       "rgbw": {
@@ -1308,6 +1895,301 @@
         "green": 0,
         "blue": 0,
         "white": 0
+      },
+      "features": {
+        "frost": {
+          "min": 127,
+          "max": 128,
+          "from": 0,
+          "to": 100
+        },
+        "shutter": {
+          "on": 255,
+          "open": 1,
+          "ranges": [
+            {
+              "type": "Closed",
+              "min": 0,
+              "max": 3,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Strobe",
+              "min": 4,
+              "max": 103,
+              "from": 0.5,
+              "to": 20
+            },
+            {
+              "type": "Open",
+              "min": 251,
+              "max": 255,
+              "from": 0,
+              "to": 0
+            }
+          ]
+        },
+        "gobo1": {
+          "slots": [
+            {
+              "name": "Open",
+              "image": "builtin:Open",
+              "min": 0,
+              "max": 4
+            },
+            {
+              "name": "Gobo 1",
+              "image": "builtin:Dots",
+              "min": 5,
+              "max": 9
+            },
+            {
+              "name": "Gobo 2",
+              "image": "builtin:Star",
+              "min": 10,
+              "max": 14
+            },
+            {
+              "name": "Gobo 3",
+              "image": "builtin:Breakup",
+              "min": 15,
+              "max": 19
+            },
+            {
+              "name": "Gobo 4",
+              "image": "builtin:Spiral",
+              "min": 20,
+              "max": 24
+            },
+            {
+              "name": "Gobo 5",
+              "image": "builtin:Lines",
+              "min": 25,
+              "max": 29
+            },
+            {
+              "name": "Gobo 6",
+              "image": "builtin:Triangle",
+              "min": 30,
+              "max": 34
+            },
+            {
+              "name": "Gobo 7",
+              "image": "builtin:Ring",
+              "min": 35,
+              "max": 39
+            },
+            {
+              "name": "Gobo 8",
+              "image": "builtin:Flower",
+              "min": 40,
+              "max": 44
+            },
+            {
+              "name": "Gobo 9",
+              "image": "builtin:Bubbles",
+              "min": 45,
+              "max": 49
+            },
+            {
+              "name": "Gobo 10",
+              "image": "builtin:Vortex",
+              "min": 50,
+              "max": 54
+            },
+            {
+              "name": "Gobo 11",
+              "image": "builtin:Rays",
+              "min": 55,
+              "max": 59
+            },
+            {
+              "name": "Gobo 12",
+              "image": "builtin:Tunnel",
+              "min": 60,
+              "max": 64
+            },
+            {
+              "name": "Gobo 13",
+              "image": "builtin:Cross",
+              "min": 65,
+              "max": 69
+            },
+            {
+              "name": "Gobo 14",
+              "image": "builtin:Trefoil",
+              "min": 70,
+              "max": 74
+            }
+          ],
+          "shakes": [
+            {
+              "slot": 2,
+              "min": 80,
+              "max": 84,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 3,
+              "min": 85,
+              "max": 89,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 4,
+              "min": 90,
+              "max": 94,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 5,
+              "min": 95,
+              "max": 99,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 6,
+              "min": 100,
+              "max": 104,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 7,
+              "min": 105,
+              "max": 109,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 8,
+              "min": 110,
+              "max": 114,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 9,
+              "min": 115,
+              "max": 119,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 10,
+              "min": 120,
+              "max": 124,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 11,
+              "min": 125,
+              "max": 129,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 12,
+              "min": 130,
+              "max": 134,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 13,
+              "min": 135,
+              "max": 139,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 14,
+              "min": 140,
+              "max": 144,
+              "from": 1,
+              "to": 10
+            },
+            {
+              "slot": 15,
+              "min": 145,
+              "max": 149,
+              "from": 1,
+              "to": 10
+            }
+          ],
+          "rotations": []
+        },
+        "prism": {
+          "slots": [
+            {
+              "name": "Off",
+              "facets": 0,
+              "linear": false,
+              "min": 0,
+              "max": 127
+            },
+            {
+              "name": "8-Facet Prism",
+              "facets": 8,
+              "linear": false,
+              "min": 128,
+              "max": 255
+            }
+          ],
+          "rotations": [
+            {
+              "type": "Index",
+              "min": 0,
+              "max": 127,
+              "from": 0,
+              "to": 360
+            },
+            {
+              "type": "Spin",
+              "min": 128,
+              "max": 190,
+              "from": -60,
+              "to": -1
+            },
+            {
+              "type": "Stop",
+              "min": 191,
+              "max": 192,
+              "from": 0,
+              "to": 0
+            },
+            {
+              "type": "Spin",
+              "min": 193,
+              "max": 255,
+              "from": 1,
+              "to": 60
+            }
+          ]
+        },
+        "wheel": {
+          "split": true,
+          "scrolls": [
+            {
+              "min": 120,
+              "max": 190,
+              "from": -30,
+              "to": -1
+            },
+            {
+              "min": 191,
+              "max": 255,
+              "from": 1,
+              "to": 30
+            }
+          ]
+        }
       }
     },
     {
