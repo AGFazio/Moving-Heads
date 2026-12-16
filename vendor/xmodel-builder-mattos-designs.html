@@ -2735,10 +2735,18 @@ const FEATURE_SECTIONS = {
   } : null,
   featOptics: ch => {
     const on = OPTICS.filter(o => ch[o.key]);
-    if (!on.length) return null;
+    const preset = document.body.classList.contains('preset-mode');
+    if (!on.length && preset) return null;
     return {
-      summary: on.map(o => o.name).join(', '),
-      html: on.map(o => {
+      summary: on.map(o => o.name).join(', ') || 'no channels set',
+      // All four are listed, so one without a channel doesn't look forgotten
+      html: OPTICS.map(o => {
+        if (!ch[o.key]) {
+          // Preset heads have no channel layout on screen to change
+          return '<h4>' + o.name + '</h4><p class="help">' + (preset
+            ? 'This head has no ' + o.name + ' channel, so there is nothing to set.'
+            : 'Needs ' + (o.key === 'iris' ? 'an' : 'a') + ' <b>' + o.name + '</b> channel in the channel layout. Choose it there and the settings appear here.') + '</p>';
+        }
         const v = features[o.key];
         const head = '<h4>' + o.name + ' <span>' + chText(ch[o.key], ch[o.key + 'Fine']) + '</span></h4>';
         if (o.key === 'frost' && frostIsEffectPlate) {
@@ -3494,6 +3502,7 @@ function setFixtureMode(mode) {
   const dir = $('panReverse'); if (dir) dir.disabled = lock;
   const ups = $('tiltUpsideDown'); if (ups) ups.disabled = false;
   const tr = $('tiltRange'); if (tr) tr.disabled = lock;
+  renderFeatures();
   showBeamSettings(false);
   regenerate();
 }
