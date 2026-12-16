@@ -43,6 +43,48 @@
   .sub-row input[type="checkbox"] { width: 18px; height: 18px; }
   .wheel-grid { display: grid; grid-template-columns: 30px 1fr 90px; gap: 8px; align-items: center; margin-bottom: 6px; }
   .wheel-grid .slot-num { color: #a6adc8; font-size: 12px; text-align: center; }
+  .beam-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .beam-intro p { margin: 0; font-size: 13px; }
+  .beam-intro button { flex: 0 0 auto; padding: 8px 16px; font-size: 13px; }
+  #featureSections { margin-top: 14px; }
+  .feat { margin: 0; padding: 8px 0; border-top: 1px solid #45475a; }
+  .feat summary { font-size: 14px; }
+  .feat-summary { color: #a6adc8; font-weight: 400; font-size: 12px; margin-left: 4px; }
+  .feat-body { padding: 12px 0 6px; }
+  .feat-body h4 { margin: 18px 0 8px; font-size: 14px; color: #cba6f7; }
+  .feat-body h4:first-child { margin-top: 0; }
+  .feat-body h5 { margin: 14px 0 6px; font-size: 13px; color: #cdd6f4; }
+  .feat-body h4 span, .feat-body h5 span { color: #a6adc8; font-weight: 400; font-size: 12px; margin-left: 4px; }
+  .feat-body .row { align-items: end; }
+  .feat-list { margin-bottom: 14px; }
+  .feat-count { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .feat-count label { margin: 0; min-width: 170px; }
+  .feat-count input[type="number"] { width: 80px; }
+  .feat-count button { padding: 7px 12px; font-size: 12px; }
+  .feat-list .help { margin: 0 0 8px; }
+  .feat-row { display: grid; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .feat-row .center, .feat-num { text-align: center; }
+  .feat-num { color: #a6adc8; font-size: 12px; }
+  .feat-head { font-size: 10.5px; color: #a6adc8; text-transform: uppercase; letter-spacing: 0.04em; }
+  .feat-row input, .feat-row select { padding: 6px 8px; min-width: 0; }
+  .feat-row input[type="checkbox"] { width: 18px; height: 18px; }
+  .feat-row .ch-remove { background: transparent; border: 1px solid #45475a; color: #f38ba8; padding: 4px 0; font-size: 14px; line-height: 1; border-radius: 4px; box-shadow: none; }
+  .feat-row .ch-remove:hover { background: #45475a; }
+  .feat-row .feat-file { margin-top: 4px; font-size: 12px; }
+  .feat-unit { display: flex; align-items: center; gap: 4px; }
+  .feat-unit span { color: #a6adc8; font-size: 11px; flex: 0 0 24px; }
+  .cols-type-min-max-from-to { grid-template-columns: 24px 1.3fr 1fr 1fr 1.3fr 1.3fr 30px; }
+  .cols-slot-min-max-from-to { grid-template-columns: 24px 1.6fr 1fr 1fr 1.3fr 1.3fr 30px; }
+  .cols-min-max-from-to { grid-template-columns: 24px 1fr 1fr 1.3fr 1.3fr 30px; }
+  .cols-name-image-min-max { grid-template-columns: 24px 2fr 1.5fr 1fr 1fr 30px; }
+  .cols-name-facets-linear-min-max { grid-template-columns: 24px 2fr 1fr 70px 1fr 1fr 30px; }
+  .feat-check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+  .feat-check input { width: 18px; height: 18px; }
+  .field-warn ul { margin: 4px 0 0 18px; padding: 0; }
+  .import-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+  .import-row button { flex: 0 0 auto; padding: 8px 14px; font-size: 13px; }
+  body.preset-mode .import-row { display: none; }
+  #featureWarnings { margin-bottom: 12px; }
   .rgbw-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .rgbw-cell label { display: block; margin: 0 0 4px 0; font-size: 12px; color: #a6adc8; text-transform: uppercase; letter-spacing: 0.04em; }
   .rgbw-cell select { width: 100%; padding: 6px 8px; font-size: 13px; }
@@ -111,7 +153,7 @@
   <a class="about-link" href="https://github.com/AGFazio/Moving-Heads#readme" target="_blank" rel="noopener" aria-label="About this tool">About</a>
   <h1>xLights Moving Head .xmodel Builder</h1>
   <p>Generate a DMX moving-head .xmodel for any quantity of heads (up to 8).</p>
-  <p class="version-disclaimer">Requires <b>xLights 2026.09 or newer</b> &mdash; earlier versions don't support multi-model <code>.xmodel</code> import.</p>
+  <p class="version-disclaimer">Requires <b>xLights 2026.09 or newer</b> &mdash; earlier versions don't support multi-model <code>.xmodel</code> import. The gobo, prism, zoom, iris, focus, frost, strobe range and CMY settings need <b>2026.23 or newer</b>; older versions should ignore them.</p>
 </header>
 
 <main>
@@ -138,6 +180,12 @@
       <div id="presetModeContainer">
         <label for="presetSelect" style="color:#f9e2af; font-size:13px;">Load a preset Moving Head &darr;</label>
         <select id="presetSelect" class="preset-select"></select>
+      </div>
+
+      <div class="import-row add-new-only">
+        <button type="button" class="secondary" id="importXlightsBtn">Copy from xLights...</button>
+        <span class="field-tip">Start from a head you already set up in xLights. Choose <code>xlights_rgbeffects.xml</code> from your show folder, or a <code>.xmodel</code>. The file is only read, never changed.</span>
+        <input type="file" id="importXlightsFile" accept=".xml,.xmodel" style="display:none;">
       </div>
 
       <p class="help">Built-in presets are pre-configured Moving Heads kept in a shared catalog. The list grows as new Moving Heads are added.</p>
@@ -171,7 +219,7 @@
 
     <fieldset>
       <legend>String Groups</legend>
-      <p class="help">Generate String Groups so you can drive all heads' values for one function from one place.</p><p class="help" style="color:#f9e2af;"><b>Note:</b> The four pre-checked items (Dimmer, Pan, Shutter, Tilt) are the most commonly used and should be left checked. The others are optional.</p>
+      <p class="help">A String Group is one row that sets the same channel on every head by hand. <b>Keep the four ticked ones</b> (Dimmer, Pan, Shutter and Tilt). Most people can leave the others unticked.</p>
       <div id="submodelList"></div>
     </fieldset>
 
@@ -229,13 +277,14 @@
 
     <fieldset class="add-new-only">
       <legend>Color Properties</legend>
-      <p class="help">Pick how this Moving Head produces color. <b>Color Wheel</b> = a rotating wheel with fixed color slots (one DMX channel). <b>RGBW</b> = separate Red, Green, Blue (and optional White) LED channels.</p>
+      <p class="help">Pick how this Moving Head produces color. <b>Color Wheel</b> = a rotating wheel with fixed color slots (one DMX channel). <b>RGBW</b> = separate Red, Green, Blue (and optional White) LED channels. <b>CMY</b> = Cyan, Magenta and Yellow mixing channels. xLights uses one color type per head.</p>
       <div class="row" style="margin-bottom:12px;">
         <div>
           <label>Color Type</label>
           <div class="orient-radios" style="display:flex; gap:18px; flex-wrap:wrap;">
             <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;"><input type="radio" name="colorType" value="wheel" checked> Color Wheel</label>
             <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;"><input type="radio" name="colorType" value="rgbw"> RGBW</label>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;"><input type="radio" name="colorType" value="cmyw"> CMY</label>
           </div>
         </div>
       </div>
@@ -245,7 +294,7 @@
         <div class="row cols-2" style="margin-bottom:12px;">
           <div>
             <label for="wheelSlots">Number of slots</label>
-            <input type="number" id="wheelSlots" value="13" min="1" max="64">
+            <input type="number" id="wheelSlots" value="13" min="1" max="25">
           </div>
           <div></div>
         </div>
@@ -274,7 +323,43 @@
           </div>
         </div>
       </div>
+
+      <div id="colorCmyBlock" style="display:none;">
+        <p class="help">Set the <code>Cyan</code>, <code>Magenta</code> and <code>Yellow</code> channels in the Channel layout above.</p>
+        <p id="cmyChannels" style="white-space:pre-wrap; font-size:13px; margin:0 0 10px;"></p>
+        <div class="row cols-4"><div><label for="cmyWhite">White channel</label><select id="cmyWhite"></select></div></div>
+      </div>
     </fieldset>
+    <fieldset id="beamBox" style="display:none;">
+      <legend>Beam Settings (optional)</legend>
+      <div class="beam-intro">
+        <p id="beamIntro" role="status"></p>
+        <button type="button" class="secondary" id="beamToggle" aria-expanded="false" aria-controls="featureSections">Set up</button>
+      </div>
+      <div id="featureSections" hidden>
+        <details class="feat" id="featShutter" style="display:none;">
+          <summary>Shutter <span class="feat-summary"></span></summary>
+          <div class="feat-body"></div>
+        </details>
+        <details class="feat" id="featOptics" style="display:none;">
+          <summary>Zoom, Iris, Focus &amp; Frost <span class="feat-summary"></span></summary>
+          <div class="feat-body"></div>
+        </details>
+        <details class="feat" id="featGobo" style="display:none;">
+          <summary>Gobo Wheels <span class="feat-summary"></span></summary>
+          <div class="feat-body"></div>
+        </details>
+        <details class="feat" id="featPrism" style="display:none;">
+          <summary>Prism <span class="feat-summary"></span></summary>
+          <div class="feat-body"></div>
+        </details>
+        <details class="feat" id="featWheel" style="display:none;">
+          <summary>Color Wheel Motion <span class="feat-summary"></span></summary>
+          <div class="feat-body"></div>
+        </details>
+      </div>
+    </fieldset>
+
     <fieldset class="add-new-only">
       <legend>Save as Preset</legend>
       <p class="help">Use the vendor and model as the name (e.g. "ADJ Vizi Hex Wash 7", "Chauvet Intimidator Spot 360"). Click <b>Add New Model as Preset</b> to send it to the preset repository.</p>
@@ -294,6 +379,7 @@
       <div class="actions">
         <button type="button" id="generateBtn">Generate and Download xmodel</button>
       </div>
+      <div class="field-warn" id="featureWarnings" role="status"></div>
       <div class="status" id="status">Pick a preset or build a channel list, then Generate.</div>
       <pre class="preview" id="preview" style="display:none; max-height:400px;"></pre>
     </fieldset>
@@ -328,9 +414,8 @@ const LEGACY_MAP = {
   'Gobo Rotate1':            'Gobo Rotate',
   'Reset':                   'Lamp / Reset',
   'Lamp/Reset':              'Lamp / Reset',
-  'Focus F':                 'Focus',
-  'Gobo RF':                 'Blank',
-  'Zoom':                    'Blank',
+  'Focus F':                 'Focus Fine',
+  'Gobo RF':                 'Gobo Rotate Fine',
 };
 function normalizeChannel(name) {
   return (LEGACY_MAP.hasOwnProperty(name)) ? LEGACY_MAP[name] : name;
@@ -349,8 +434,15 @@ const CHANNEL_TYPES = [
   'Prism 1',
   'Prism Rotate 2',
   'Prism Rotate 1',
+  'Prism Rotate Fine',
+  'Zoom',
+  'Zoom Fine',
+  'Iris',
+  'Iris Fine',
   'Focus',
+  'Focus Fine',
   'Frost',
+  'Frost Fine',
   'Color',
   'Cyan',
   'Magenta',
@@ -362,6 +454,10 @@ const CHANNEL_TYPES = [
   'Function',
   'Gobo',
   'Gobo Rotate',
+  'Gobo Rotate Fine',
+  'Gobo 2',
+  'Gobo 2 Rotate',
+  'Gobo 2 Rotate Fine',
   'Gobo Jitter',
 ];
 
@@ -391,6 +487,16 @@ const ROLES = [
     aliases: [], worldPosY: 606.000000 },
   { role: 'frost',       lookup: ['Frost'],                        label: 'Frost',       submodelName: 'Frost',        submodelDefault: false,
     aliases: [], worldPosY: 623.000000 },
+  { role: 'zoom',        lookup: ['Zoom'],                         label: 'Zoom',        submodelName: 'Zoom',         submodelDefault: false,
+    aliases: [], worldPosY: 640.000000 },
+  { role: 'iris',        lookup: ['Iris'],                         label: 'Iris',        submodelName: 'Iris',         submodelDefault: false,
+    aliases: [], worldPosY: 657.000000 },
+  // Channels with xLights settings of their own but no string group
+  ...[['prismRotateFine', 'Prism Rotate Fine'], ['zoomFine', 'Zoom Fine'], ['irisFine', 'Iris Fine'],
+      ['focusFine', 'Focus Fine'], ['frostFine', 'Frost Fine'], ['goboRotate', 'Gobo Rotate'], ['goboRotateFine', 'Gobo Rotate Fine'],
+      ['gobo2', 'Gobo 2'], ['gobo2Rotate', 'Gobo 2 Rotate'], ['gobo2RotateFine', 'Gobo 2 Rotate Fine'],
+      ['cyan', 'Cyan'], ['magenta', 'Magenta'], ['yellow', 'Yellow']]
+    .map(([role, name]) => ({ role: role, lookup: [name], label: name, submodelName: null, submodelDefault: false, aliases: [] })),
 ];
 
 // Default color wheel (matches your sample YPS 350W)
@@ -614,6 +720,7 @@ let BUILTIN_PRESETS = [
       { color:'#fffb94', dmx:'62-66' }, { color:'#8f8f8f', dmx:'104-107' },
     ],
     rgbw: { red:0, green:0, blue:0, white:0 },
+    features: {"shutter": {"on": 255, "open": 1, "ranges": [{"type": "Strobe", "min": 4, "max": 99, "from": 1, "to": 25}, {"type": "Pulse", "min": 100, "max": 149, "from": 1, "to": 25}, {"type": "Strobe", "min": 150, "max": 199, "from": 1, "to": 25}, {"type": "Random", "min": 200, "max": 249, "from": 1, "to": 25}, {"type": "Open", "min": 250, "max": 255, "from": 1, "to": 20}]}, "gobo1": {"slots": [{"name": "Open", "image": "builtin:Open", "min": 0, "max": 2}, {"name": "Pattern 1", "image": "builtin:Dots", "min": 3, "max": 6}, {"name": "Pattern 2", "image": "builtin:Star", "min": 7, "max": 10}, {"name": "Pattern 3", "image": "builtin:Breakup", "min": 11, "max": 14}, {"name": "Pattern 4", "image": "builtin:Spiral", "min": 15, "max": 18}, {"name": "Pattern 5", "image": "builtin:Lines", "min": 19, "max": 22}, {"name": "Pattern 6", "image": "builtin:Triangle", "min": 23, "max": 26}, {"name": "Pattern 7", "image": "builtin:Ring", "min": 27, "max": 30}, {"name": "Pattern 8", "image": "builtin:Flower", "min": 31, "max": 34}, {"name": "Pattern 9", "image": "builtin:Bubbles", "min": 35, "max": 38}, {"name": "Pattern 10", "image": "builtin:Vortex", "min": 39, "max": 42}, {"name": "Pattern 11", "image": "builtin:Rays", "min": 43, "max": 46}, {"name": "Pattern 12", "image": "builtin:Tunnel", "min": 47, "max": 50}, {"name": "Pattern 13", "image": "builtin:Cross", "min": 51, "max": 54}, {"name": "Pattern 14", "image": "builtin:Trefoil", "min": 55, "max": 58}, {"name": "Pattern 15", "image": "builtin:Water", "min": 59, "max": 62}, {"name": "Pattern 16", "image": "builtin:Wave", "min": 63, "max": 66}, {"name": "Pattern 17", "image": "builtin:Flames", "min": 67, "max": 70}], "shakes": [{"slot": 2, "min": 71, "max": 77, "from": 1, "to": 10}, {"slot": 3, "min": 78, "max": 84, "from": 1, "to": 10}, {"slot": 4, "min": 85, "max": 91, "from": 1, "to": 10}, {"slot": 5, "min": 92, "max": 98, "from": 1, "to": 10}, {"slot": 6, "min": 99, "max": 105, "from": 1, "to": 10}, {"slot": 7, "min": 106, "max": 112, "from": 1, "to": 10}, {"slot": 8, "min": 113, "max": 119, "from": 1, "to": 10}, {"slot": 9, "min": 120, "max": 126, "from": 1, "to": 10}, {"slot": 10, "min": 127, "max": 133, "from": 1, "to": 10}, {"slot": 11, "min": 134, "max": 140, "from": 1, "to": 10}, {"slot": 12, "min": 141, "max": 147, "from": 1, "to": 10}, {"slot": 13, "min": 148, "max": 154, "from": 1, "to": 10}, {"slot": 14, "min": 155, "max": 161, "from": 1, "to": 10}, {"slot": 15, "min": 162, "max": 168, "from": 1, "to": 10}, {"slot": 16, "min": 169, "max": 175, "from": 1, "to": 10}, {"slot": 17, "min": 176, "max": 182, "from": 1, "to": 10}], "rotations": []}, "prism": {"slots": [{"name": "Off", "facets": 0, "linear": false, "min": 0, "max": 127}, {"name": "8+16 Prism", "facets": 16, "linear": false, "min": 128, "max": 255}], "rotations": [{"type": "Index", "min": 0, "max": 127, "from": 0, "to": 400}, {"type": "Spin", "min": 128, "max": 190, "from": -60, "to": -1}, {"type": "Stop", "min": 191, "max": 192, "from": 0, "to": 0}, {"type": "Spin", "min": 193, "max": 255, "from": 1, "to": 60}]}, "wheel": {"split": false, "scrolls": [{"min": 128, "max": 189, "from": -30, "to": -1}, {"min": 194, "max": 255, "from": 1, "to": 30}]}},
   },
   {
     name: 'Dominar XM',
@@ -745,6 +852,905 @@ function chPos(name) {
   return 0;
 }
 
+/* ===================== Beam features (shutter, optics, gobo, prism, wheel scroll) ===================== */
+
+// Names, limits and defaults mirror the xLights model properties (DmxMovingHeadAdv, xLights 2026.23).
+const SHUTTER_TYPES  = ['Closed', 'Open', 'Strobe', 'Pulse', 'Ramp Up', 'Ramp Down', 'Random'];
+const ROTATION_TYPES = ['Index', 'Spin', 'Stop'];
+const GOBO_IMAGES = ['Open', 'Dots', 'Star', 'Breakup', 'Spiral', 'Lines', 'Triangle', 'Ring', 'Flower', 'Bubbles',
+  'Vortex', 'Rays', 'Tunnel', 'Cross', 'Trefoil', 'Water', 'Wave', 'Flames', 'Reducer'];
+const BUILTIN_IMAGE = 'builtin:';
+const MAX_WHEEL_COLORS = 25;
+
+const OPTICS = [
+  { key: 'zoom',  name: 'Zoom',  from: 10,  to: 40,  lo: 0, hi: 180, fromLabel: 'Beam angle at DMX min (deg)', toLabel: 'Beam angle at DMX max (deg)' },
+  { key: 'iris',  name: 'Iris',  from: 100, to: 10,  lo: 0, hi: 100, fromLabel: 'Open % at DMX min',           toLabel: 'Open % at DMX max' },
+  { key: 'focus', name: 'Focus' },
+  { key: 'frost', name: 'Frost', from: 0,   to: 100, lo: 0, hi: 100, fromLabel: 'Frost % at DMX min',          toLabel: 'Frost % at DMX max' },
+];
+
+// Every repeating list in the feature sections. `cols` drives both the form and the clean-up of loaded data.
+const FEATURE_LISTS = {
+  'shutter.ranges':  { count: 'Number of ranges',          item: 'Range', max: 16, cols: ['type', 'min', 'max', 'from', 'to'], types: SHUTTER_TYPES, lo: 0, hi: 100, paste: 'shutter' },
+  'gobo1.slots':     { count: 'Number of slots',           item: 'Slot',  max: 32, cols: ['name', 'image', 'min', 'max'], paste: 'gobo' },
+  'gobo1.shakes':    { count: 'Number of shake ranges',    item: 'Shake', max: 16, cols: ['slot', 'min', 'max', 'from', 'to'], lo: 0, hi: 50 },
+  'gobo1.rotations': { count: 'Number of rotation ranges', item: 'Range', max: 16, cols: ['type', 'min', 'max', 'from', 'to'], types: ROTATION_TYPES, paste: 'rotation' },
+  'prism.slots':     { count: 'Number of slots',           item: 'Slot',  max: 16, cols: ['name', 'facets', 'linear', 'min', 'max'], paste: 'prism' },
+  'prism.rotations': { count: 'Number of rotation ranges', item: 'Range', max: 16, cols: ['type', 'min', 'max', 'from', 'to'], types: ROTATION_TYPES, paste: 'rotation' },
+  'wheel.scrolls':   { count: 'Number of scroll ranges',   item: 'Scroll', max: 8, cols: ['min', 'max', 'from', 'to'], lo: -300, hi: 300 },
+};
+['slots', 'shakes', 'rotations'].forEach(k => { FEATURE_LISTS['gobo2.' + k] = FEATURE_LISTS['gobo1.' + k]; });
+
+function emptyFeatures() {
+  const f = {
+    shutter: { on: 255, open: 1, ranges: [] },
+    gobo1: { slots: [], shakes: [], rotations: [] },
+    gobo2: { slots: [], shakes: [], rotations: [] },
+    prism: { slots: [], rotations: [] },
+    wheel: { split: false, scrolls: [] },
+    cmy: { white: 0 },
+  };
+  OPTICS.forEach(o => {
+    f[o.key] = (o.key === 'focus') ? { min: 0, max: 255, sharp: 50 } : { min: 0, max: 255, from: o.from, to: o.to };
+  });
+  return f;
+}
+
+let features = emptyFeatures();
+// Some older presets map a "Color Mirror" effect plate to the Frost channel type. It isn't a real frost,
+// so it gets no Frost settings in xLights.
+let frostIsEffectPlate = false;
+
+function clampNum(v, lo, hi, dflt) {
+  const n = (v === '' || v === null || v === undefined) ? NaN : Number(v);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
+}
+const clampDmx = (v, dflt) => Math.round(clampNum(v, 0, 255, dflt));
+const cleanText = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u001f`]/g, ' ').trim().slice(0, max);
+
+function rotationHasSpan(type) { return type !== 'Stop'; }
+function shutterHasRate(type) { return type !== 'Closed' && type !== 'Open'; }
+function rowHasSpan(def, row) {
+  if (def.types === SHUTTER_TYPES) return shutterHasRate(row.type);
+  if (def.types === ROTATION_TYPES) return rotationHasSpan(row.type);
+  return def.cols.indexOf('from') >= 0;
+}
+function spanLimits(def, row) {
+  if (def.types === ROTATION_TYPES) return (row.type === 'Index') ? [-720, 720] : [-300, 300];
+  return [def.lo, def.hi];
+}
+
+function cleanImage(v, allowFiles) {
+  const s = cleanText(v, 400);
+  if (s.startsWith(BUILTIN_IMAGE)) {
+    return GOBO_IMAGES.indexOf(s.slice(BUILTIN_IMAGE.length)) >= 0 ? s : BUILTIN_IMAGE + 'Open';
+  }
+  return allowFiles ? s : null;
+}
+
+// The next row added to a list: follows on from the last one, with the same defaults xLights uses.
+function nextRow(path, list) {
+  const last = list[list.length - 1];
+  const i = list.length;
+  const start = last ? Math.min(255, last.max + 1) : 0;
+  const kind = path.split('.')[1];
+  if (path === 'shutter.ranges') return { type: 'Open', min: start, max: 255, from: 1, to: 20 };
+  if (path === 'wheel.scrolls')  return { min: last ? start : 128, max: 255, from: 1, to: 30 };
+  if (path === 'prism.slots')    return { name: i ? (i + 2) + ' Facet' : 'Off', facets: i ? Math.min(16, i + 2) : 0, linear: false, min: start, max: Math.min(255, start + 9) };
+  if (kind === 'slots')          return { name: i ? 'Gobo ' + i : 'Open', image: BUILTIN_IMAGE + GOBO_IMAGES[i % GOBO_IMAGES.length], min: start, max: Math.min(255, start + 9) };
+  if (kind === 'shakes') {
+    const slots = features[path.split('.')[0]].slots;
+    // Shakes share the gobo channel, and manuals list them after the plain patterns
+    const from = (!last && slots.length) ? Math.min(255, slots[slots.length - 1].max + 1) : start;
+    return { slot: Math.max(1, Math.min(i + 1, slots.length)), min: from, max: Math.min(255, from + 6), from: 1, to: 10 };
+  }
+  return last ? { type: 'Spin', min: start, max: 255, from: 1, to: 60 } : { type: 'Index', min: start, max: 255, from: 0, to: 360 };
+}
+
+// Turns untrusted data (the shared catalog, an imported layout) into a complete, in-range feature set.
+function cleanFeatures(src, allowFiles) {
+  const out = emptyFeatures();
+  if (!src || typeof src !== 'object') return out;
+  OPTICS.forEach(o => {
+    const s = src[o.key];
+    if (!s || typeof s !== 'object') return;
+    const d = out[o.key];
+    d.min = clampDmx(s.min, 0);
+    d.max = clampDmx(s.max, 255);
+    if (o.key === 'focus') { d.sharp = clampNum(s.sharp, 0, 100, 50); return; }
+    d.from = clampNum(s.from, o.lo, o.hi, o.from);
+    d.to   = clampNum(s.to, o.lo, o.hi, o.to);
+  });
+  if (src.shutter) {
+    out.shutter.on   = clampDmx(src.shutter.on, 255);
+    out.shutter.open = Math.round(clampNum(src.shutter.open, -255, 255, 1));
+  }
+  if (src.wheel) out.wheel.split = src.wheel.split === true;
+  if (src.cmy)   out.cmy.white = Math.round(clampNum(src.cmy.white, 0, 512, 0));
+  Object.keys(FEATURE_LISTS).forEach(path => {
+    const def = FEATURE_LISTS[path];
+    const [group, key] = path.split('.');
+    const list = src[group] && src[group][key];
+    if (!Array.isArray(list)) return;
+    list.slice(0, def.max).forEach((s, i) => {
+      if (!s || typeof s !== 'object') return;
+      const row = {};
+      if (def.types) row.type = def.types.indexOf(s.type) >= 0 ? s.type : def.types[def.types.length - 1];
+      def.cols.forEach(c => {
+        if (c === 'name')   row.name = cleanText(s.name, 60);
+        if (c === 'image')  row.image = cleanImage(s.image, allowFiles) || (allowFiles ? '' : BUILTIN_IMAGE + GOBO_IMAGES[i % GOBO_IMAGES.length]);
+        if (c === 'facets') row.facets = Math.round(clampNum(s.facets, 0, 16, 0));
+        if (c === 'linear') row.linear = s.linear === true;
+        if (c === 'slot')   row.slot = Math.round(clampNum(s.slot, 1, 32, 1));
+        if (c === 'min')    row.min = clampDmx(s.min, 0);
+        if (c === 'max')    row.max = clampDmx(s.max, 255);
+      });
+      if (def.cols.indexOf('from') >= 0) {
+        const [lo, hi] = spanLimits(def, row);
+        row.from = clampNum(s.from, lo, hi, 0);
+        row.to   = clampNum(s.to, lo, hi, 0);
+      }
+      out[group][key].push(row);
+    });
+  });
+  return out;
+}
+
+// What travels with a preset: only the groups that differ from the defaults, and no image paths from this computer.
+function featuresForPreset() {
+  const clean = cleanFeatures(features, false);
+  const blank = emptyFeatures();
+  const out = {};
+  Object.keys(clean).forEach(k => {
+    if (JSON.stringify(clean[k]) !== JSON.stringify(blank[k])) out[k] = clean[k];
+  });
+  return out;
+}
+
+/* ----- xLights attributes ----- */
+
+// Same as printf("%.6g"), which is how xLights writes these values.
+function fmtFloat(v) { return String(Number(Number(v).toPrecision(6))); }
+
+function addSpan(a, base, row) {
+  a[base + 'From'] = fmtFloat(row.from);
+  a[base + 'To']   = fmtFloat(row.to);
+}
+function addRotation(a, prefix, rotCh, fineCh, rotations) {
+  if (!rotCh) return;
+  a[prefix + 'RotationChannel'] = String(rotCh);
+  if (fineCh) a[prefix + 'RotationFineChannel'] = String(fineCh);
+  rotations.forEach((r, i) => {
+    const b = prefix + 'Rotation' + i;
+    a[b + 'Type'] = r.type;
+    a[b + 'Min'] = String(r.min);
+    a[b + 'Max'] = String(r.max);
+    if (rotationHasSpan(r.type)) addSpan(a, b, r);
+  });
+}
+
+// Adds the feature attributes for one head. Each group needs its channel in the channel list.
+function addFeatureAttrs(a, cfg) {
+  const f = cfg.features, ch = cfg.roleCh;
+  if (ch.shutter) {
+    f.shutter.ranges.forEach((r, i) => {
+      a['DmxShutterRangeType' + i] = r.type;
+      a['DmxShutterRangeMin' + i] = String(r.min);
+      a['DmxShutterRangeMax' + i] = String(r.max);
+      if (shutterHasRate(r.type)) {
+        a['DmxShutterRangeFrom' + i] = fmtFloat(r.from);
+        a['DmxShutterRangeTo' + i] = fmtFloat(r.to);
+      }
+    });
+  }
+  OPTICS.forEach(o => {
+    if (!ch[o.key] || (o.key === 'frost' && cfg.frostIsEffectPlate)) return;
+    const base = 'Dmx' + o.name, c = f[o.key];
+    a[base + 'Channel'] = String(ch[o.key]);
+    if (ch[o.key + 'Fine']) a[base + 'FineChannel'] = String(ch[o.key + 'Fine']);
+    a[base + 'DmxMin'] = String(c.min);
+    a[base + 'DmxMax'] = String(c.max);
+    if (o.key === 'focus') a.DmxFocusSharp = fmtFloat(c.sharp);
+    else addSpan(a, base, c);
+  });
+  [['gobo1', 'gobo', 'goboRotate'], ['gobo2', 'gobo2', 'gobo2Rotate']].forEach(([key, role, rotRole], w) => {
+    if (!ch[role]) return;
+    const p = 'DmxGobo' + (w + 1), g = f[key];
+    a[p + 'Channel'] = String(ch[role]);
+    g.slots.forEach((s, i) => {
+      a[p + 'Slot' + i + 'Name'] = s.name;
+      a[p + 'Slot' + i + 'Image'] = s.image;
+      a[p + 'Slot' + i + 'Min'] = String(s.min);
+      a[p + 'Slot' + i + 'Max'] = String(s.max);
+    });
+    g.shakes.forEach((r, i) => {
+      a[p + 'Shake' + i + 'Slot'] = String(r.slot);
+      a[p + 'Shake' + i + 'Min'] = String(r.min);
+      a[p + 'Shake' + i + 'Max'] = String(r.max);
+      addSpan(a, p + 'Shake' + i, r);
+    });
+    addRotation(a, p, ch[rotRole], ch[rotRole + 'Fine'], g.rotations);
+  });
+  if (ch.prism) {
+    a.DmxPrismChannel = String(ch.prism);
+    f.prism.slots.forEach((s, i) => {
+      a['DmxPrismSlot' + i + 'Name'] = s.name;
+      a['DmxPrismSlot' + i + 'Facets'] = String(s.facets);
+      if (s.linear) a['DmxPrismSlot' + i + 'Linear'] = '1';
+      a['DmxPrismSlot' + i + 'Min'] = String(s.min);
+      a['DmxPrismSlot' + i + 'Max'] = String(s.max);
+    });
+    addRotation(a, 'DmxPrism', ch.prismRotate, ch.prismRotateFine, f.prism.rotations);
+  }
+}
+function addWheelFeatureAttrs(a, cfg) {
+  if (cfg.features.wheel.split) a.DmxColorWheelSplit = '1';
+  cfg.features.wheel.scrolls.forEach((r, i) => {
+    const b = 'DmxColorWheelScroll' + i;
+    a[b + 'Min'] = String(r.min);
+    a[b + 'Max'] = String(r.max);
+    addSpan(a, b, r);
+  });
+}
+
+/* ----- Checks ----- */
+
+// Problems xLights would stumble over, in plain words. Only looks at features whose channel is present.
+function checkFeatures(cfg) {
+  const f = cfg.features, ch = cfg.roleCh, out = [];
+  const label = (r, i, item) => (r.name ? '"' + r.name + '"' : item + ' ' + (i + 1));
+  const ranges = (where, rows) => {
+    rows.forEach((r, i) => {
+      if (r.max < r.min) out.push(where + ': ' + r.label + ' has a DMX max below its DMX min.');
+      for (let j = i + 1; j < rows.length; j++) {
+        const o = rows[j];
+        if (r.min <= o.max && o.min <= r.max) { out.push(where + ': ' + r.label + ' and ' + o.label + ' overlap.'); break; }
+      }
+    });
+  };
+  const named = (list, item) => list.map((r, i) => ({ min: r.min, max: r.max, label: label(r, i, item) }));
+  const dupNames = (where, list) => {
+    const seen = {};
+    list.forEach(s => {
+      const k = s.name.toLowerCase();
+      if (!k) { if (!seen['']) out.push(where + ': some slots have no name, so effects can only pick them by number.'); seen[''] = 1; return; }
+      if (seen[k] === 1) out.push(where + ': more than one slot is called "' + s.name + '".');
+      seen[k] = (seen[k] || 0) + 1;
+    });
+  };
+
+  if (ch.shutter && f.shutter.ranges.length) {
+    ranges('Shutter', named(f.shutter.ranges, 'range'));
+    const hit = f.shutter.ranges.find(r => f.shutter.on >= r.min && f.shutter.on <= r.max);
+    if (hit && hit.type !== 'Open') {
+      const open = f.shutter.ranges.find(r => r.type === 'Open');
+      out.push('Shutter: the On value (' + f.shutter.on + ') is in a ' + hit.type + ' range' +
+        (open ? '. Use a value from ' + open.min + ' to ' + open.max + ' to keep it open.' : '.'));
+    }
+  }
+  OPTICS.forEach(o => {
+    if (ch[o.key] && !(o.key === 'frost' && cfg.frostIsEffectPlate) && f[o.key].max <= f[o.key].min) {
+      out.push(o.name + ': DMX max should be above DMX min.');
+    }
+    if (ch[o.key + 'Fine'] && !ch[o.key]) out.push(o.name + ' Fine has no ' + o.name + ' channel to go with.');
+  });
+  [['gobo1', 'gobo', 'goboRotate', 'Gobo wheel 1', 'Gobo Rotate'], ['gobo2', 'gobo2', 'gobo2Rotate', 'Gobo wheel 2', 'Gobo 2 Rotate']].forEach(([key, role, rot, where, rotName]) => {
+    const g = f[key];
+    if (!ch[role]) return;
+    ranges(where, named(g.slots, 'slot').concat(named(g.shakes, 'shake')));
+    dupNames(where, g.slots);
+    g.slots.forEach((s, i) => { if (!s.image) out.push(where + ': ' + label(s, i, 'slot') + ' has no picture.'); });
+    g.shakes.forEach((r, i) => { if (r.slot > g.slots.length) out.push(where + ': shake ' + (i + 1) + ' is for slot ' + r.slot + ', which doesn\'t exist.'); });
+    ranges(where + ' rotation', named(g.rotations, 'range'));
+    if (g.rotations.length && !ch[rot]) out.push(where + ': rotation ranges need a "' + rotName + '" channel in the channel list.');
+  });
+  // Comes from the channel list, which can't be changed for a preset
+  if (cfg.dupGoboRotate && !document.body.classList.contains('preset-mode')) out.push('Two channels are called "Gobo Rotate", so gobo rotation was left out of the xLights settings.');
+  if (ch.prism) {
+    ranges('Prism', named(f.prism.slots, 'slot'));
+    dupNames('Prism', f.prism.slots);
+    f.prism.slots.forEach((s, i) => { if (s.facets === 1) out.push('Prism: ' + label(s, i, 'slot') + ' has 1 facet. Use 0 for no prism, or 2 to 16.'); });
+    ranges('Prism rotation', named(f.prism.rotations, 'range'));
+    if (f.prism.rotations.length && !ch.prismRotate) out.push('Prism: rotation ranges need a "Prism Rotate 1" channel in the channel list.');
+  }
+  if (cfg.colorType === 'wheel' && ch.color) {
+    ranges('Color wheel scroll', named(f.wheel.scrolls, 'scroll'));
+    if (cfg.wheel.length > MAX_WHEEL_COLORS) out.push('Color wheel: xLights keeps only the first ' + MAX_WHEEL_COLORS + ' colors.');
+  }
+  if (cfg.colorType === 'cmyw' && !(ch.cyan && ch.magenta && ch.yellow)) {
+    out.push('CMY is selected but the channel list is missing ' + ['cyan', 'magenta', 'yellow'].filter(k => !ch[k]).map(k => k[0].toUpperCase() + k.slice(1)).join(', ') + '.');
+  }
+  return out;
+}
+
+function renderFeatureWarnings(cfg) {
+  const el = $('featureWarnings');
+  if (!el) return;
+  const list = checkFeatures(cfg);
+  el.classList.toggle('show', list.length > 0);
+  el.innerHTML = list.length ? '<b>Check these before you import:</b><ul>' + list.map(m => '<li>' + escapeAttr(m) + '</li>').join('') + '</ul>' : '';
+}
+
+/* ----- Form ----- */
+
+function listAt(path) { const [g, k] = path.split('.'); return features[g][k]; }
+
+function selectHtml(attrsHtml, options, value) {
+  return '<select ' + attrsHtml + '>' + options.map(([v, t]) =>
+    '<option value="' + escapeAttr(v) + '"' + (String(v) === String(value) ? ' selected' : '') + '>' + escapeAttr(t) + '</option>').join('') + '</select>';
+}
+function numHtml(attrsHtml, value, lo, hi, step) {
+  return '<input type="number" ' + attrsHtml + ' value="' + escapeAttr(value) + '" min="' + lo + '" max="' + hi + '" step="' + (step || 1) + '">';
+}
+
+function spanUnit(path, row) {
+  if (path === 'shutter.ranges' || /shakes$/.test(path)) return 'Hz';
+  if (path === 'wheel.scrolls') return 'rpm';
+  return row.type === 'Index' ? 'deg' : 'rpm';
+}
+
+const COL_HEAD = { type: 'Type', name: 'Name', image: 'Picture', facets: 'Facets', linear: 'In a row', slot: 'Slot', min: 'DMX min', max: 'DMX max', from: 'At DMX min', to: 'At DMX max' };
+
+function slotOptions(path) {
+  return features[path.split('.')[0]].slots.map((s, i) => [i + 1, (i + 1) + ' ' + s.name]);
+}
+
+function cellHtml(path, def, row, i, col) {
+  const at = 'data-list="' + path + '" data-row="' + i + '" data-col="' + col + '" aria-label="' + def.item + ' ' + (i + 1) + ' ' + COL_HEAD[col] + '"';
+  switch (col) {
+    case 'type':   return '<div>' + selectHtml(at, def.types.map(t => [t, t]), row.type) + '</div>';
+    case 'name':   return '<div><input type="text" ' + at + ' maxlength="60" value="' + escapeAttr(row.name) + '"></div>';
+    case 'facets': return '<div>' + numHtml(at, row.facets, 0, 16) + '</div>';
+    case 'linear': return '<div class="center"><input type="checkbox" ' + at + (row.linear ? ' checked' : '') + '></div>';
+    case 'min':
+    case 'max':    return '<div>' + numHtml(at, row[col], 0, 255) + '</div>';
+    case 'slot': {
+      const opts = slotOptions(path);
+      if (!opts.some(o => o[0] === row.slot)) opts.push([row.slot, row.slot + ' (missing)']);
+      return '<div>' + selectHtml(at, opts, row.slot) + '</div>';
+    }
+    case 'image': {
+      const builtin = row.image.startsWith(BUILTIN_IMAGE);
+      return '<div>' + selectHtml(at, GOBO_IMAGES.map(n => [BUILTIN_IMAGE + n, n]).concat([['file', 'Image file...']]), builtin ? row.image : 'file') +
+        (builtin ? '' : '<input type="text" class="feat-file" data-list="' + path + '" data-row="' + i + '" data-col="file" aria-label="Image file path" placeholder="Full path of the image" value="' + escapeAttr(row.image) + '">') + '</div>';
+    }
+    default: {
+      if (!rowHasSpan(def, row)) return '<div></div>';
+      const [lo, hi] = spanLimits(def, row);
+      return '<div class="feat-unit">' + numHtml(at, row[col], lo, hi, 'any') + '<span>' + spanUnit(path, row) + '</span></div>';
+    }
+  }
+}
+
+function listBodyHtml(path) {
+  const def = FEATURE_LISTS[path], list = listAt(path);
+  if (!list.length) return '';
+  const cls = 'feat-row cols-' + def.cols.join('-');
+  return '<div class="' + cls + ' feat-head"><div class="center">#</div>' + def.cols.map(c => '<div>' + COL_HEAD[c] + '</div>').join('') + '<div></div></div>' +
+    list.map((row, i) => '<div class="' + cls + '"><div class="feat-num">' + (i + 1) + '</div>' + def.cols.map(c => cellHtml(path, def, row, i, c)).join('') +
+      '<button type="button" class="ch-remove" data-remove="' + path + '" data-row="' + i + '" title="Remove" aria-label="Remove ' + def.item + ' ' + (i + 1) + '">&times;</button></div>').join('');
+}
+
+function listHtml(path, help) {
+  const def = FEATURE_LISTS[path], id = 'count_' + path.replace('.', '_');
+  return '<div class="feat-list"><div class="feat-count"><label for="' + id + '">' + def.count + '</label>' +
+    numHtml('id="' + id + '" data-count="' + path + '"', listAt(path).length, 0, def.max) +
+    (def.paste ? '<button type="button" class="secondary" data-paste="' + path + '">Paste from manual</button>' : '') + '</div>' +
+    (help ? '<p class="help">' + help + '</p>' : '') +
+    '<div data-body="' + path + '">' + listBodyHtml(path) + '</div></div>';
+}
+
+const plural = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+
+function fieldHtml(path, labelText, value, lo, hi, step) {
+  const id = 'feat_' + path.replace('.', '_');
+  return '<div><label for="' + id + '">' + labelText + '</label>' + numHtml('id="' + id + '" data-field="' + path + '"', value, lo, hi, step) + '</div>';
+}
+
+function chText(n, fine) { return 'ch ' + n + (fine ? ' + fine ch ' + fine : ''); }
+
+function goboHtml(w, ch) {
+  const key = 'gobo' + (w + 1), role = w ? 'gobo2' : 'gobo', rot = role + 'Rotate';
+  return '<h4>Gobo wheel ' + (w + 1) + ' <span>' + chText(ch[role]) + '</span></h4>' +
+    listHtml(key + '.slots', 'One slot for each pattern, including the open one.') +
+    listHtml(key + '.shakes', 'DMX values on the same channel that shake a pattern.') +
+    '<h5>Rotation ' + (ch[rot] ? '<span>' + chText(ch[rot], ch[rot + 'Fine']) + '</span>' : '') + '</h5>' +
+    (ch[rot] ? listHtml(key + '.rotations', 'Index turns to an angle. Spin keeps turning; a negative speed turns counter-clockwise.')
+             : '<p class="help">Needs a <b>' + (w ? 'Gobo 2 Rotate' : 'Gobo Rotate') + '</b> channel in the channel layout.</p>');
+}
+
+// Section contents, or '' when the head has no channel for it.
+const FEATURE_SECTIONS = {
+  featShutter: ch => ch.shutter ? {
+    summary: features.shutter.ranges.length ? plural(features.shutter.ranges.length, 'range') : 'no ranges set',
+    html: '<p class="help">What each part of the shutter channel (' + chText(ch.shutter) + ') does. With no ranges, xLights only knows open or closed.</p>' +
+      '<div class="row cols-3">' + fieldHtml('shutter.on', 'Shutter On value', features.shutter.on, 0, 255) +
+      fieldHtml('shutter.open', 'Open threshold (used with no ranges)', features.shutter.open, -255, 255) + '</div>' + listHtml('shutter.ranges'),
+  } : null,
+  featOptics: ch => {
+    const on = OPTICS.filter(o => ch[o.key]);
+    if (!on.length) return null;
+    return {
+      summary: on.map(o => o.name).join(', '),
+      html: on.map(o => {
+        const v = features[o.key];
+        const head = '<h4>' + o.name + ' <span>' + chText(ch[o.key], ch[o.key + 'Fine']) + '</span></h4>';
+        if (o.key === 'frost' && frostIsEffectPlate) {
+          return head + '<p class="help">The catalog lists this channel as a Color Mirror effect plate, so it isn\'t set up as frost in xLights.</p>';
+        }
+        return head + '<div class="row cols-4">' + fieldHtml(o.key + '.min', 'DMX min', v.min, 0, 255) + fieldHtml(o.key + '.max', 'DMX max', v.max, 0, 255) +
+          (o.key === 'focus' ? fieldHtml('focus.sharp', 'Sharp at % of travel', v.sharp, 0, 100, 'any')
+            : fieldHtml(o.key + '.from', o.fromLabel, v.from, o.lo, o.hi, 'any') + fieldHtml(o.key + '.to', o.toLabel, v.to, o.lo, o.hi, 'any')) + '</div>';
+      }).join(''),
+    };
+  },
+  featGobo: ch => {
+    const on = [0, 1].filter(w => ch[w ? 'gobo2' : 'gobo']);
+    if (!on.length) return null;
+    const n = on.reduce((t, w) => t + features['gobo' + (w + 1)].slots.length, 0);
+    return { summary: n ? plural(n, 'slot') : 'no slots set', html: on.map(w => goboHtml(w, ch)).join('') };
+  },
+  featPrism: ch => ch.prism ? {
+    summary: features.prism.slots.length ? plural(features.prism.slots.length, 'slot') : 'no slots set',
+    html: '<h4>Prism <span>' + chText(ch.prism) + '</span></h4>' +
+      listHtml('prism.slots', 'Facets is how many beams the prism makes; use 0 for no prism. Tick <b>In a row</b> for a linear prism.') +
+      '<h5>Rotation ' + (ch.prismRotate ? '<span>' + chText(ch.prismRotate, ch.prismRotateFine) + '</span>' : '') + '</h5>' +
+      (ch.prismRotate ? listHtml('prism.rotations', 'Index turns to an angle. Spin keeps turning; a negative speed turns counter-clockwise.')
+                      : '<p class="help">Needs a <b>Prism Rotate 1</b> channel in the channel layout.</p>'),
+  } : null,
+  featWheel: ch => (ch.color && getColorType() === 'wheel') ? {
+    summary: (features.wheel.split ? 'split colors, ' : '') + plural(features.wheel.scrolls.length, 'scroll range'),
+    html: '<label class="feat-check"><input type="checkbox" data-field="wheel.split"' + (features.wheel.split ? ' checked' : '') + '> Split colors</label>' +
+      '<p class="help" style="margin-top:4px;">Tick only if DMX values <b>between</b> two colors show half of each. Leave it off if the manual lists the half colors in their own block.</p>' +
+      listHtml('wheel.scrolls', 'DMX values that keep the color wheel turning. A negative speed turns it backwards.'),
+  } : null,
+};
+
+function deriveRoleChannels() {
+  const roleCh = {};
+  ROLES.forEach(r => { roleCh[r.role] = chPos(r.lookup); });
+  // Two "Gobo Rotate" channels: no way to tell which one turns the gobo, so use neither.
+  if (channelList.filter(c => c === 'Gobo Rotate').length > 1) { roleCh.goboRotate = 0; roleCh.goboRotateFine = 0; }
+  return roleCh;
+}
+
+function renderFeatures() {
+  const ch = deriveRoleChannels();
+  Object.keys(FEATURE_SECTIONS).forEach(id => {
+    const box = $(id);
+    if (!box) return;
+    const s = FEATURE_SECTIONS[id](ch);
+    box.style.display = s ? '' : 'none';
+    box.querySelector('.feat-summary').textContent = s ? '(' + s.summary + ')' : '';
+    box.querySelector('.feat-body').innerHTML = s ? s.html : '';
+  });
+  renderBeamIntro();
+  const cmy = $('cmyChannels');
+  if (cmy) {
+    cmy.textContent = ['Cyan', 'Magenta', 'Yellow'].map(n => n + ': ' + (ch[n.toLowerCase()] ? 'ch ' + ch[n.toLowerCase()] : 'not in the channel layout')).join('   ');
+    const w = $('cmyWhite');
+    w.innerHTML = '<option value="0">0 (none)</option>' + channelList.map((c, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('');
+    if (features.cmy.white > channelList.length) features.cmy.white = 0;
+    w.value = String(features.cmy.white);
+  }
+}
+
+// Says in one line whether the beam settings need any attention.
+function renderBeamIntro() {
+  const shown = Array.from(document.querySelectorAll('#featureSections .feat')).filter(d => d.style.display !== 'none');
+  $('beamBox').style.display = shown.length ? '' : 'none';
+  const keys = Object.keys(featuresForPreset());
+  const groups = { featShutter: ['shutter'], featOptics: OPTICS.map(o => o.key), featGobo: ['gobo1', 'gobo2'], featPrism: ['prism'], featWheel: ['wheel'] };
+  const filled = shown.filter(d => groups[d.id].some(k => keys.indexOf(k) >= 0))
+    .map(d => d.querySelector('summary').firstChild.textContent.trim());
+  const preset = document.body.classList.contains('preset-mode');
+  $('beamIntro').innerHTML = filled.length
+    ? (preset ? '<b>Included for this head.</b> Nothing to do here. ' : '') + 'Filled in: ' + escapeAttr(filled.join('; ')) + '.'
+    : '<b>You can skip this.</b> Your heads will work without it. It tells xLights what your gobo, prism, zoom and strobe values do, so the preview and the Moving Head effect can use them. You\'ll need the fixture\'s manual.';
+  const open = !$('featureSections').hidden;
+  $('beamToggle').textContent = open ? 'Hide' : (filled.length ? 'Edit' : 'Set up');
+  $('beamToggle').setAttribute('aria-expanded', String(open));
+}
+function showBeamSettings(open) {
+  $('featureSections').hidden = !open;
+  const shown = Array.from(document.querySelectorAll('#featureSections .feat')).filter(d => d.style.display !== 'none');
+  // Start from the short list; with a single section there is nothing to choose from
+  shown.forEach(d => { d.open = open && shown.length === 1; });
+  renderBeamIntro();
+}
+
+function updateFeatureSummaries() {
+  const ch = deriveRoleChannels();
+  Object.keys(FEATURE_SECTIONS).forEach(id => {
+    const s = FEATURE_SECTIONS[id](ch);
+    if (s && $(id)) $(id).querySelector('.feat-summary').textContent = '(' + s.summary + ')';
+  });
+  renderBeamIntro();
+}
+
+function refreshList(path) {
+  const body = document.querySelector('[data-body="' + path + '"]');
+  if (body) body.innerHTML = listBodyHtml(path);
+  const count = document.querySelector('[data-count="' + path + '"]');
+  if (count) count.value = String(listAt(path).length);
+  // Shake rows name the slots, so they follow slot changes
+  if (/^gobo\d\.slots$/.test(path)) refreshList(path.replace('slots', 'shakes'));
+  updateFeatureSummaries();
+}
+
+function onFeatureChange(ev) {
+  const el = ev.target, d = el.dataset;
+  if (d.count) {
+    const list = listAt(d.count), def = FEATURE_LISTS[d.count];
+    const n = Math.round(clampNum(el.value, 0, def.max, list.length));
+    while (list.length > n) list.pop();
+    while (list.length < n) list.push(nextRow(d.count, list));
+    refreshList(d.count);
+  } else if (d.field) {
+    const [g, k] = d.field.split('.');
+    if (el.type === 'checkbox') {
+      features[g][k] = el.checked;
+      updateFeatureSummaries();
+    } else {
+      const v = clampNum(el.value, Number(el.min), Number(el.max), features[g][k]);
+      features[g][k] = (el.step === 'any') ? v : Math.round(v);
+      el.value = String(features[g][k]);
+      updateFeatureSummaries();
+    }
+  } else if (d.list) {
+    const path = d.list, def = FEATURE_LISTS[path], row = listAt(path)[Number(d.row)];
+    if (!row) return;
+    switch (d.col) {
+      case 'type':
+        row.type = el.value;
+        if (def.types === ROTATION_TYPES) {
+          // Degrees make no sense as a speed (or the other way round), so start from xLights' defaults
+          row.from = row.type === 'Spin' ? 1 : 0;
+          row.to = row.type === 'Spin' ? 60 : (row.type === 'Index' ? 360 : 0);
+        } else if (shutterHasRate(row.type) && !row.from && !row.to) { row.from = 1; row.to = 20; }
+        refreshList(path);
+        refocus(path, d.row, d.col);
+        break;
+      case 'image':
+        row.image = (el.value === 'file') ? '' : el.value;
+        refreshList(path);
+        refocus(path, d.row, el.value === 'file' ? 'file' : 'image');
+        break;
+      case 'file':   row.image = cleanText(el.value, 400).replace(/^"|"$/g, ''); el.value = row.image; break;
+      case 'name':
+        row.name = cleanText(el.value, 60);
+        if (/^gobo/.test(path)) refreshList(path.replace('slots', 'shakes'));
+        break;
+      case 'linear': row.linear = el.checked; break;
+      case 'slot':   row.slot = parseInt(el.value, 10); break;
+      case 'from':
+      case 'to': {
+        const [lo, hi] = spanLimits(def, row);
+        row[d.col] = clampNum(el.value, lo, hi, row[d.col]);
+        el.value = String(row[d.col]);
+        break;
+      }
+      default:
+        row[d.col] = Math.round(clampNum(el.value, 0, d.col === 'facets' ? 16 : 255, row[d.col]));
+        el.value = String(row[d.col]);
+    }
+  } else {
+    return;
+  }
+  regenerate();
+}
+function refocus(path, row, col) {
+  const el = document.querySelector('[data-list="' + path + '"][data-row="' + row + '"][data-col="' + col + '"]');
+  if (el) el.focus();
+}
+
+function onFeatureClick(ev) {
+  const btn = ev.target.closest('button');
+  if (!btn) return;
+  if (btn.dataset.remove) {
+    const path = btn.dataset.remove, i = Number(btn.dataset.row);
+    listAt(path).splice(i, 1);
+    if (/^gobo\d\.slots$/.test(path)) {
+      // Keep the remaining shakes on the pattern they were for
+      const g = features[path.split('.')[0]];
+      g.shakes = g.shakes.filter(r => r.slot !== i + 1);
+      g.shakes.forEach(r => { if (r.slot > i + 1) r.slot--; });
+    }
+    refreshList(path);
+    regenerate();
+  } else if (btn.dataset.paste) {
+    openPasteModal(btn.dataset.paste);
+  }
+}
+
+/* ----- Paste from manual ----- */
+
+const PASTE_HELP = {
+  gobo: 'Patterns and shakes, one per line. Lines about the whole wheel turning are skipped, because xLights has no setting for that.',
+  prism: 'One line for each prism position.',
+  rotation: 'One line for each rotation range. Reverse or counter-clockwise becomes a negative speed.',
+  shutter: 'One line for each strobe range.',
+};
+const PASTE_EXAMPLE = {
+  gobo: '0-2 Open\n3-6 Pattern 1\n7-10 Pattern 2\n71-77 Pattern 1 shake, slow to fast',
+  prism: '0-127 No prism\n128-255 8 facet prism',
+  rotation: '0-127 Index 0-360 degrees\n128-190 Reverse rotation, fast to slow\n191-192 Stop\n193-255 Forward rotation, slow to fast',
+  shutter: '0-3 Closed\n4-99 Strobe 1-25 Hz\n100-149 Pulse strobe\n250-255 Open',
+};
+
+// "3-6 Pattern 1", "Pattern 1: 003 - 006" or "5 Open" -> { min, max, text }, or null when there are no DMX values.
+function parseManualLine(line) {
+  const s = line.replace(/[‐-―−~]/g, '-').replace(/\t/g, ' ').replace(/\s+/g, ' ').trim();
+  const range = '(\\d{1,3})\\s*(?:-|to)\\s*(\\d{1,3})';
+  let m = s.match(new RegExp('^' + range + '(?![\\d])\\s*[:=|,.)-]?\\s*(.*)$', 'i')), text;
+  if (m) text = m[3];
+  else if ((m = s.match(new RegExp('^(.*?)[\\s:=|,(-]+' + range + '\\)?$', 'i')))) { text = m[1]; m = [m[0], m[2], m[3]]; }
+  else if ((m = s.match(/^(\d{1,3})\s*[:=|,)]?\s+(\D.*)$/))) { text = m[2]; m = [m[0], m[1], m[1]]; }
+  else return null;
+  const min = parseInt(m[1], 10), max = parseInt(m[2], 10);
+  if (min > 255 || max > 255 || max < min) return null;
+  return { min: min, max: max, text: text.trim() };
+}
+
+// Speeds: "fast to slow" runs high to low; a printed "1-25 Hz" / "0-400 deg" wins over the default.
+function spanFromText(text, unitRx, dflt) {
+  let span = dflt.slice();
+  const m = text.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*(?:-|to)\\s*(-?\\d+(?:\\.\\d+)?)\\s*(?:' + unitRx + ')', 'i'));
+  if (m) span = [parseFloat(m[1]), parseFloat(m[2])];
+  if (/fast(est)?\s*(-|to|>|->)+\s*slow/i.test(text) && span[0] < span[1]) span.reverse();
+  return span;
+}
+
+function parseRotationLine(p) {
+  const t = p.text;
+  if (/\b(stop|no rotation|no function|static|off|none)\b/i.test(t)) return { type: 'Stop', min: p.min, max: p.max, from: 0, to: 0 };
+  if (/\b(index|angle|position|deg|degrees?)\b|°/i.test(t)) {
+    const s = spanFromText(t, '°|deg', [0, 360]);
+    return { type: 'Index', min: p.min, max: p.max, from: s[0], to: s[1] };
+  }
+  if (!/\b(rotat\w*|spin\w*|scroll\w*|forward|reverse|clockwise|counter\w*|anti\w*|c?cw|slow|fast)\b/i.test(t)) return null;
+  const s = spanFromText(t, 'rpm', [1, 60]);
+  const back = /\b(reverse|counter|counter-?\s?clockwise|anti-?\s?clockwise|ccw|backwards?)\b/i.test(t);
+  return { type: 'Spin', min: p.min, max: p.max, from: back ? -Math.abs(s[0]) : s[0], to: back ? -Math.abs(s[1]) : s[1] };
+}
+
+function parseShutterLine(p) {
+  const t = p.text;
+  let type = null;
+  if (/ramp.*down|fade.*out|slow.*close/i.test(t)) type = 'Ramp Down';
+  else if (/ramp|fade.*in|slow.*open/i.test(t)) type = 'Ramp Up';
+  else if (/random/i.test(t)) type = 'Random';
+  else if (/pulse/i.test(t)) type = 'Pulse';
+  else if (/no strobe|open|constant|\bon\b/i.test(t)) type = 'Open';
+  else if (/close|black\s?out|\boff\b|shut\b/i.test(t)) type = 'Closed';
+  else if (/strobe|flash/i.test(t)) type = 'Strobe';
+  if (!type) return null;
+  const s = shutterHasRate(type) ? spanFromText(t, 'hz|fps|times', [1, 20]) : [1, 20];
+  return { type: type, min: p.min, max: p.max, from: s[0], to: s[1] };
+}
+
+function parsePrismLine(p, i) {
+  const t = p.text;
+  if (/\b(off|out|no|none|open|without)\b/i.test(t)) return { name: t || 'Off', facets: 0, linear: false, min: p.min, max: p.max };
+  const m = t.match(/(\d{1,2})\s*-?\s*(?:facet|face|side|beam|way|prism)/i);
+  return { name: t || 'Prism ' + i, facets: m ? Math.min(16, Math.max(2, parseInt(m[1], 10))) : 3, guessed: !m,
+    linear: /\b(linear|line|row)\b/i.test(t), min: p.min, max: p.max };
+}
+
+const SHAKE_RX = /\b(shak\w*|jitter\w*|dither\w*|vibrat\w*)\b/i;
+
+// -> { lists: { path: rows }, skipped: [lines], notes: [text] }
+function parseManualText(path, text) {
+  const kind = FEATURE_LISTS[path].paste, group = path.split('.')[0];
+  const out = { lists: {}, skipped: [], notes: [] };
+  const rows = out.lists[path] = [];
+  const shakes = [];
+  text.split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    const p = parseManualLine(line);
+    if (!p) { out.skipped.push(line.trim()); return; }
+    let row = null;
+    if (kind === 'rotation') row = parseRotationLine(p);
+    else if (kind === 'shutter') row = parseShutterLine(p);
+    else if (kind === 'prism') row = /\b(rotat\w*|spin\w*)\b/i.test(p.text) ? null : parsePrismLine(p, rows.length);
+    else if (SHAKE_RX.test(p.text)) { shakes.push(p); return; }
+    else if (/\b(rotat\w*|spin\w*|scroll\w*|stop)\b/i.test(p.text)) row = null;
+    else {
+      const name = p.text || 'Gobo ' + (rows.length || 1);
+      const same = GOBO_IMAGES.find(n => n.toLowerCase() === name.toLowerCase());
+      const open = /\b(open|white|no gobo|no pattern)\b/i.test(name);
+      row = { name: cleanText(name, 60), image: BUILTIN_IMAGE + (same || (open ? 'Open' : GOBO_IMAGES[1 + rows.filter(r => r.image !== BUILTIN_IMAGE + 'Open').length % (GOBO_IMAGES.length - 1)])), min: p.min, max: p.max };
+    }
+    if (row) rows.push(row); else out.skipped.push(line.trim());
+  });
+  if (kind === 'gobo') {
+    const list = out.lists[group + '.shakes'] = [];
+    const key = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    shakes.forEach(p => {
+      const base = key(p.text.replace(/[,;(].*$/, '').replace(SHAKE_RX, ' '));
+      let slot = rows.findIndex(r => key(r.name) === base) + 1;
+      const num = base.match(/(\d+)/);
+      if (!slot && num) slot = rows.findIndex(r => { const n = key(r.name).match(/(\d+)/); return n && n[1] === num[1]; }) + 1;
+      if (!slot) { out.skipped.push(p.min + '-' + p.max + ' ' + p.text); return; }
+      const s = spanFromText(p.text, 'hz', [1, 10]);
+      list.push({ slot: slot, min: p.min, max: p.max, from: s[0], to: s[1] });
+    });
+  }
+  Object.keys(out.lists).forEach(k => {
+    const max = FEATURE_LISTS[k].max;
+    if (out.lists[k].length > max) {
+      out.notes.push('xLights allows ' + max + ' here, so the last ' + (out.lists[k].length - max) + ' ' + (/shakes$/.test(k) ? 'shake' : 'line') + '(s) were left out.');
+      out.lists[k].length = max;
+    }
+  });
+  if (rows.some(r => r.guessed)) out.notes.push('The number of facets wasn\'t in the text, so it was set to 3. Please check it.');
+  if (kind === 'gobo' && rows.length) out.notes.push('The pictures are stand-ins. Choose the ones closest to your gobos.');
+  const hasSpeed = kind === 'shutter' ? rows.some(r => shutterHasRate(r.type)) : (kind === 'rotation' ? rows.some(r => r.type === 'Spin') : shakes.length > 0);
+  if (hasSpeed && !/\d\s*(hz|rpm)/i.test(text)) out.notes.push('The manual gave no speeds, so xLights\' usual ones are filled in.');
+  return out;
+}
+
+function openPasteModal(path) {
+  const kind = FEATURE_LISTS[path].paste;
+  let pasteValue = '';
+  showConfirmModal('Paste from manual',
+    '<p>' + PASTE_HELP[kind] + ' This replaces what is in the list now.</p>' +
+    '<textarea id="pasteText" rows="10" aria-label="Lines from the manual" placeholder="' + escapeAttr(PASTE_EXAMPLE[kind]).replace(/\n/g, '&#10;') + '"></textarea>',
+    () => applyPaste(path, pasteValue));
+  const box = $('pasteText');
+  box.addEventListener('input', () => { pasteValue = box.value; });
+  setTimeout(() => box.focus(), 0);
+}
+
+function applyPaste(path, text) {
+  if (!text.trim()) return;
+  const res = parseManualText(path, text);
+  const found = res.lists[path].length;
+  if (found) {
+    Object.keys(res.lists).forEach(k => {
+      const [g, key] = k.split('.');
+      features[g][key] = cleanFeatures({ [g]: { [key]: res.lists[k] } }, true)[g][key];
+    });
+    refreshList(path);
+    regenerate();
+  }
+  const shakes = res.lists[path.replace('slots', 'shakes')];
+  let html = found
+    ? '<p>Added ' + plural(found, FEATURE_LISTS[path].item.toLowerCase()) + (path !== path.replace('slots', 'shakes') && shakes ? ' and ' + plural(shakes.length, 'shake range') : '') + '.</p>'
+    : '<p>No lines like <code>3-6 Pattern 1</code> were found, so nothing changed.</p>';
+  html += res.notes.map(n => '<p>' + escapeAttr(n) + '</p>').join('');
+  if (res.skipped.length) html += '<p><b>Skipped:</b></p><ul>' + res.skipped.slice(0, 20).map(l => '<li>' + escapeAttr(l) + '</li>').join('') + '</ul>';
+  showInfoModal('Paste from manual', html);
+}
+
+/* ----- Import a head that is already set up in xLights ----- */
+
+function readXlightsModels(xmlText) {
+  const doc = new DOMParser().parseFromString(xmlText.replace(/^﻿/, ''), 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('This file could not be read as an xLights file.');
+  return Array.from(doc.getElementsByTagName('model')).filter(m => m.getAttribute('DisplayAs') === 'DmxMovingHeadAdv');
+}
+
+// xLights <model> element -> { preset, notes }. The preset has the same shape as a catalog entry.
+function presetFromXlights(model) {
+  const notes = [];
+  const str = (k, d) => model.hasAttribute(k) ? model.getAttribute(k) : d;
+  const num = (k, d) => clampNum(model.getAttribute(k), -100000, 100000, d);
+  const motorEl = tag => model.getElementsByTagName(tag)[0];
+  const mnum = (el, k, d) => el ? clampNum(el.getAttribute(k), -100000, 100000, d) : d;
+  const pan = motorEl('PanMotor'), tilt = motorEl('TiltMotor');
+
+  const count = Math.max(1, Math.min(64, Math.round(num('DmxChannelCount', 16))));
+  const names = str('NodeNames', '').split(',');
+  const channels = [];
+  for (let i = 0; i < count; i++) {
+    const n = normalizeChannel(cleanText(names[i], 40));
+    channels.push(CHANNEL_TYPES.indexOf(n) >= 0 ? n : 'Blank');
+  }
+  // The channel numbers set in xLights win over the channel names
+  const colorType = Math.round(num('DmxColorType', 0));
+  const claims = [
+    ['Dimmer / Intensity', num('MhDimmerChannel', 0)], ['Shutter / Strobe', num('DmxShutterChannel', 0)],
+    ['Pan / X-axis / Horizontal', mnum(pan, 'ChannelCoarse', 0)], ['Pan Fine', mnum(pan, 'ChannelFine', 0)],
+    ['Tilt / Y-axis / Vertical', mnum(tilt, 'ChannelCoarse', 0)], ['Tilt Fine', mnum(tilt, 'ChannelFine', 0)],
+    ['Zoom', num('DmxZoomChannel', 0)], ['Zoom Fine', num('DmxZoomFineChannel', 0)],
+    ['Iris', num('DmxIrisChannel', 0)], ['Iris Fine', num('DmxIrisFineChannel', 0)],
+    ['Focus', num('DmxFocusChannel', 0)], ['Focus Fine', num('DmxFocusFineChannel', 0)],
+    ['Frost', num('DmxFrostChannel', 0)], ['Frost Fine', num('DmxFrostFineChannel', 0)],
+    ['Gobo', num('DmxGobo1Channel', 0)], ['Gobo Rotate', num('DmxGobo1RotationChannel', 0)], ['Gobo Rotate Fine', num('DmxGobo1RotationFineChannel', 0)],
+    ['Gobo 2', num('DmxGobo2Channel', 0)], ['Gobo 2 Rotate', num('DmxGobo2RotationChannel', 0)], ['Gobo 2 Rotate Fine', num('DmxGobo2RotationFineChannel', 0)],
+    ['Prism 1', num('DmxPrismChannel', 0)], ['Prism Rotate 1', num('DmxPrismRotationChannel', 0)], ['Prism Rotate Fine', num('DmxPrismRotationFineChannel', 0)],
+  ];
+  if (colorType === 1) claims.push(['Color', num('DmxColorWheelChannel', 0)]);
+  if (colorType === 2) claims.push(['Cyan', num('DmxCyanChannel', 1)], ['Magenta', num('DmxMagentaChannel', 2)], ['Yellow', num('DmxYellowChannel', 3)]);
+  claims.forEach(([type, n]) => {
+    if (n < 1 || n > count || channels[n - 1] === type) return;
+    channels.forEach((c, i) => { if (c === type) channels[i] = 'Blank'; });
+    if (channels[n - 1] !== 'Blank') notes.push('Channel ' + n + ' is named "' + channels[n - 1] + '" but xLights uses it as ' + type + '.');
+    channels[n - 1] = type;
+  });
+
+  const rows = (max, has, make) => {
+    const list = [];
+    for (let i = 0; i < max && model.hasAttribute(has(i)); i++) list.push(make(i));
+    return list;
+  };
+  const span = b => ({ min: num(b + 'Min', 0), max: num(b + 'Max', 255), from: num(b + 'From', 0), to: num(b + 'To', 0) });
+  const rotations = p => rows(16, i => p + 'Rotation' + i + 'Type', i => Object.assign({ type: str(p + 'Rotation' + i + 'Type', 'Stop') }, span(p + 'Rotation' + i)));
+  const gobo = p => ({
+    slots: rows(32, i => p + 'Slot' + i + 'Name', i => Object.assign(span(p + 'Slot' + i), { name: str(p + 'Slot' + i + 'Name', ''), image: str(p + 'Slot' + i + 'Image', '') })),
+    shakes: rows(16, i => p + 'Shake' + i + 'Slot', i => Object.assign(span(p + 'Shake' + i), { slot: num(p + 'Shake' + i + 'Slot', 1) })),
+    rotations: rotations(p),
+  });
+  const f = {
+    shutter: {
+      on: num('DmxShutterOnValue', 0), open: num('DmxShutterOpen', 1),
+      ranges: rows(16, i => 'DmxShutterRangeType' + i, i => ({
+        type: str('DmxShutterRangeType' + i, 'Open'), min: num('DmxShutterRangeMin' + i, 0), max: num('DmxShutterRangeMax' + i, 255),
+        from: num('DmxShutterRangeFrom' + i, 1), to: num('DmxShutterRangeTo' + i, 20),
+      })),
+    },
+    gobo1: gobo('DmxGobo1'), gobo2: gobo('DmxGobo2'),
+    prism: {
+      slots: rows(16, i => 'DmxPrismSlot' + i + 'Name', i => Object.assign(span('DmxPrismSlot' + i), {
+        name: str('DmxPrismSlot' + i + 'Name', ''), facets: num('DmxPrismSlot' + i + 'Facets', 0), linear: /^(1|true)$/i.test(str('DmxPrismSlot' + i + 'Linear', '')),
+      })),
+      rotations: rotations('DmxPrism'),
+    },
+    wheel: { split: /^(1|true)$/i.test(str('DmxColorWheelSplit', '')), scrolls: rows(8, i => 'DmxColorWheelScroll' + i + 'Min', i => span('DmxColorWheelScroll' + i)) },
+    cmy: { white: colorType === 2 ? num('DmxWhiteChannel', 0) : 0 },
+    focus: { min: num('DmxFocusDmxMin', 0), max: num('DmxFocusDmxMax', 255), sharp: num('DmxFocusSharp', 50) },
+  };
+  OPTICS.forEach(o => {
+    if (o.key !== 'focus') f[o.key] = { min: num('Dmx' + o.name + 'DmxMin', 0), max: num('Dmx' + o.name + 'DmxMax', 255), from: num('Dmx' + o.name + 'From', o.from), to: num('Dmx' + o.name + 'To', o.to) };
+  });
+
+  const wheel = rows(MAX_WHEEL_COLORS, i => 'DmxColorWheelColor' + i, i => ({ color: str('DmxColorWheelColor' + i, '#ffffff').toLowerCase(), dmx: String(num('DmxColorWheelDMX' + i, 0)) }));
+  const tiltRange = mnum(tilt, 'RangeOfMotion', 270);
+  if (num('DmxBeamLength', 20) !== 20 || num('DmxBeamWidth', 4) !== 4) notes.push('Its beam display length and width aren\'t copied. This tool always writes 20 and 4.');
+  if (mnum(pan, 'RangeOfMotion', 540) !== 540) notes.push('Its pan range is ' + mnum(pan, 'RangeOfMotion', 540) + ' degrees. This tool always writes 540, so change it in xLights after importing.');
+  if (mnum(tilt, 'OrientHome', tiltRange / 2) !== tiltRange / 2) notes.push('Its tilt home position isn\'t the usual one. This tool works it out from the tilt range, so check it in xLights.');
+  return {
+    notes: notes,
+    preset: {
+      name: cleanText(model.getAttribute('name'), 60),
+      channels: channels,
+      pan_motor: { reverse: mnum(pan, 'Reverse', 0) ? 1 : 0, orient_home: mnum(pan, 'OrientHome', 270), orient_zero: mnum(pan, 'OrientZero', 0) },
+      tilt_motor: { range_of_motion: tiltRange, reverse: mnum(tilt, 'UpsideDown', 0) ? 1 : 0 },
+      color_type: colorType === 1 ? 'wheel' : (colorType === 2 ? 'cmyw' : 'rgbw'),
+      color_wheel: wheel,
+      rgbw: colorType === 0 ? { red: num('DmxRedChannel', 1), green: num('DmxGreenChannel', 2), blue: num('DmxBlueChannel', 3), white: num('DmxWhiteChannel', 0) } : { red: 0, green: 0, blue: 0, white: 0 },
+      features: f,
+    },
+  };
+}
+
+function importXlightsFile(file) {
+  file.text().then(text => {
+    const models = readXlightsModels(text);
+    if (!models.length) {
+      showInfoModal('Copy from xLights', '<p>No advanced moving heads were found in this file.</p>');
+      return;
+    }
+    let pick = 0;
+    showConfirmModal('Copy from xLights',
+      '<p>Choose the head to copy. Its settings replace the ones on this page.</p>' +
+      selectHtml('id="importPick" aria-label="Head to copy"', models.map((m, i) => [i, m.getAttribute('name') + ' (' + (m.getAttribute('DmxChannelCount') || '?') + ' ch)']), 0),
+      () => {
+        const res = presetFromXlights(models[pick]);
+        $('fixtureModeNew').checked = true;
+        setFixtureMode('new');
+        applyPreset(res.preset, { fromXlights: true });
+        setStatus('Copied ' + res.preset.name + ' from ' + file.name + '.');
+        if (res.notes.length) showInfoModal('Copied ' + res.preset.name, '<ul>' + res.notes.map(n => '<li>' + escapeAttr(n) + '</li>').join('') + '</ul>');
+      });
+    $('importPick').addEventListener('change', ev => { pick = Number(ev.target.value); });
+  }).catch(err => {
+    console.error(err);
+    showInfoModal('Copy from xLights', '<p>' + escapeAttr(err.message) + '</p>');
+  });
+}
+
 /* ===================== UI builders ===================== */
 
 // True if this preset has color choices defined (color wheel slots or RGBW LED channels assigned)
@@ -810,6 +1816,7 @@ function buildChannelListUI() {
   wrap.querySelectorAll('select').forEach(sel => {
     sel.addEventListener('change', (e) => {
       const i = parseInt(e.target.getAttribute('data-idx'), 10);
+      if (e.target.value === 'Frost') frostIsEffectPlate = false;
       channelList[i] = e.target.value;
       // Rebuild list so other rows' disabled options update to reflect the new state
       buildChannelListUI();
@@ -897,6 +1904,7 @@ function updateDerived() {
   // Kept as a stable entry point; just syncs the channel-count display.
   syncChannelCountFromList();
   rebuildRgbwChannelOptions();
+  renderFeatures();
 }
 
 /* ===================== RGBW helpers ===================== */
@@ -934,6 +1942,7 @@ function applyColorTypeUI() {
   const rgbw  = $('colorRgbwBlock');
   if (wheel) wheel.style.display = (t === 'wheel') ? '' : 'none';
   if (rgbw)  rgbw.style.display  = (t === 'rgbw')  ? '' : 'none';
+  if ($('colorCmyBlock')) $('colorCmyBlock').style.display = (t === 'cmyw') ? '' : 'none';
   // The Color String Group is only meaningful for wheel-style heads; hide it for RGBW.
   // (xLights drives RGB color natively via DmxColorType/DmxRedChannel/etc.)
   const colorSubRow = document.querySelector('#submodelList .sub-row input[data-role="color"]');
@@ -942,6 +1951,7 @@ function applyColorTypeUI() {
     if (row) row.style.display = (t === 'rgbw') ? 'none' : '';
     if (t === 'rgbw') colorSubRow.checked = false;
   }
+  renderFeatures();
 }
 
 /* ===================== Preset load / save ===================== */
@@ -1018,6 +2028,7 @@ function setFixtureMode(mode) {
   const dir = $('panReverse'); if (dir) dir.disabled = lock;
   const ups = $('tiltUpsideDown'); if (ups) ups.disabled = false;
   const tr = $('tiltRange'); if (tr) tr.disabled = lock;
+  showBeamSettings(false);
   regenerate();
 }
 
@@ -1045,6 +2056,24 @@ function showInfoModal(title, html) {
   setTimeout(() => fresh.focus(), 0);
 }
 
+const MAX_ISSUE_URL = 7500;
+
+function issueBody(preset, indent) {
+  return 'A new Moving Head was created via the .xmodel builder.\n\n' +
+    '**Name:** ' + preset.name + '\n' +
+    '**Channels:** ' + preset.channels.length + '\n\n' +
+    'Please append this object to `moving_heads_channel_types.json` -> `moving_heads`:\n\n' +
+    '```json\n' + JSON.stringify(preset, null, indent) + '\n```\n';
+}
+function issueUrl(title, body) {
+  return REPO_ISSUES_URL + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+// Resolves to false when the browser blocks it (the live page runs inside a frame on another site).
+function copyText(text) {
+  if (!navigator.clipboard) return Promise.resolve(false);
+  return navigator.clipboard.writeText(text).then(() => true, () => false);
+}
+
 function showSubmitModal(preset) {
   const modal = document.getElementById('submitModal');
   if (!modal) return;
@@ -1057,6 +2086,17 @@ function showSubmitModal(preset) {
     return c;
   };
   const eGh = fresh('submitGithubBtn');
+  const eCopy = fresh('submitCopyBtn');
+  const note = document.getElementById('submitNote'), textBox = document.getElementById('submitText');
+  note.textContent = (issueUrl('New Moving Head: ' + preset.name, issueBody(preset, 0)).length > MAX_ISSUE_URL)
+    ? 'This fixture has a lot of settings, so they will be copied for you. On the GitHub page, paste them into the description before you click Create.' : '';
+  textBox.style.display = 'none';
+  eCopy.addEventListener('click', () => {
+    copyText(issueBody(preset, 2)).then(ok => {
+      note.textContent = ok ? 'Copied.' : 'This browser blocked copying. Copy the text below instead.';
+      if (!ok) { textBox.value = issueBody(preset, 2); textBox.style.display = ''; textBox.focus(); textBox.select(); }
+    });
+  });
   const trigger = document.activeElement;
   const close = () => {
     modal.classList.remove('show');
@@ -1067,15 +2107,27 @@ function showSubmitModal(preset) {
 
   eGh.addEventListener('click', () => {
     const title = 'New Moving Head: ' + preset.name;
-    const json = JSON.stringify(preset, null, 2);
-    const body = 'A new Moving Head was created via the .xmodel builder.\n\n' +
-      '**Name:** ' + preset.name + '\n' +
-      '**Channels:** ' + preset.channels.length + '\n\n' +
-      'Please append this object to `moving_heads_channel_types.json` -> `moving_heads`:\n\n' +
-      '```json\n' + json + '\n```\n';
-    const url = REPO_ISSUES_URL +
-      '?title=' + encodeURIComponent(title) +
-      '&body=' + encodeURIComponent(body);
+    const body = issueBody(preset, 2);
+    let url = issueUrl(title, body);
+    // GitHub refuses very long links (about 8,000 characters), so shorten the text, then fall back to pasting it
+    if (url.length > MAX_ISSUE_URL) url = issueUrl(title, issueBody(preset, 0));
+    if (url.length > MAX_ISSUE_URL) {
+      const shortUrl = issueUrl(title, 'Replace this line by pasting the settings from the builder.');
+      const link = '<a href="' + escapeAttr(shortUrl) + '" target="_blank" rel="noopener" style="color:#cba6f7;">';
+      copyText(issueBody(preset, 0)).then(ok => {
+        if (ok) {
+          window.open(shortUrl, '_blank', 'noopener');
+          note.innerHTML = 'The settings are copied. Paste them into the GitHub page that opened, then click Create. ' + link + 'Open the page again</a>';
+        } else {
+          note.innerHTML = 'This browser blocked copying. Copy the text below, then ' + link + 'open the GitHub page</a> and paste it in.';
+          textBox.value = issueBody(preset, 0);
+          textBox.style.display = '';
+          textBox.focus();
+          textBox.select();
+        }
+      });
+      return;
+    }
     window.open(url, '_blank', 'noopener');
     close();
   });
@@ -1118,9 +2170,11 @@ function showConfirmModal(title, bodyHtml, onOk, onCancel) {
   setTimeout(() => cancelBtn.focus(), 0);
 }
 
-function applyPreset(p) {
+function applyPreset(p, opts) {
   currentPresetName = p && p.name ? p.name : null;
   channelList = p.channels.map(normalizeChannel);
+  features = cleanFeatures(p.features, !!(opts && opts.fromXlights));
+  frostIsEffectPlate = p.channels.indexOf('Color Mirror') >= 0;
   syncChannelCountFromList();
   if (p.pan_motor) {
     if ($('panReverse')) $('panReverse').value = p.pan_motor.reverse;
@@ -1143,8 +2197,8 @@ function applyPreset(p) {
       if (d && slot.dmx != null) d.value = String(slot.dmx);
     });
   }
-  // Restore color type (wheel | rgbw). Default to wheel for old presets without the field.
-  const ctype = (p.color_type === 'rgbw') ? 'rgbw' : 'wheel';
+  // Restore color type (wheel | rgbw | cmyw). Default to wheel for old presets without the field.
+  const ctype = (p.color_type === 'rgbw' || p.color_type === 'cmyw') ? p.color_type : 'wheel';
   const ctRadio = document.querySelector('input[name="colorType"][value="' + ctype + '"]');
   if (ctRadio) ctRadio.checked = true;
   buildChannelListUI();
@@ -1159,6 +2213,7 @@ function applyPreset(p) {
   }
   buildSubmodelUI();
   applyColorTypeUI();
+  showBeamSettings(false);
   // Sync the preset dropdown to reflect what's currently loaded
   const presetSel = $('presetSelect');
   if (presetSel) {
@@ -1177,9 +2232,10 @@ function currentAsPreset(name) {
     if (!c || !d) break;
     wheel.push({ color: c.value, dmx: d.value });
   }
-  return {
+  const preset = {
     name: name,
-    channels: channelList.slice(),
+    // Keep the effect-plate name, so the preset doesn't turn it into a frost when it is loaded again
+    channels: channelList.map(c => (c === 'Frost' && frostIsEffectPlate) ? 'Color Mirror' : c),
     pan_motor: {
       min_limit: -180,
       max_limit: 180,
@@ -1205,6 +2261,9 @@ function currentAsPreset(name) {
       white: parseInt(($('whiteChannel') && $('whiteChannel').value) || '0', 10) || 0,
     },
   };
+  const feat = featuresForPreset();
+  if (Object.keys(feat).length) preset.features = feat;
+  return preset;
 }
 
 /* ===================== Read inputs ===================== */
@@ -1228,8 +2287,7 @@ function readConfig() {
   }
 
   // Derived role channel numbers
-  const roleCh = {};
-  ROLES.forEach(r => { roleCh[r.role] = chPos(r.lookup); });
+  const roleCh = deriveRoleChannels();
 
   const colorType = getColorType();
   const rgbw = {
@@ -1250,6 +2308,9 @@ function readConfig() {
     wheel: wheel,
     colorType: colorType,
     rgbw: rgbw,
+    features: features,
+    frostIsEffectPlate: frostIsEffectPlate,
+    dupGoboRotate: channelList.filter(c => c === 'Gobo Rotate').length > 1,
 
     panMin: -180,
     panMax: 180,
@@ -1378,21 +2439,30 @@ function buildHead(i, cfg) {
     if (cfg.rgbw.green) a.DmxGreenChannel = String(cfg.rgbw.green);
     if (cfg.rgbw.blue)  a.DmxBlueChannel  = String(cfg.rgbw.blue);
     a.DmxWhiteChannel = String(cfg.rgbw.white || 0);
+  } else if (cfg.colorType === 'cmyw') {
+    // Always write all three: xLights assumes channels 1, 2 and 3 for any that are missing.
+    a.DmxColorType = '2';
+    a.DmxCyanChannel    = String(cfg.roleCh.cyan || 0);
+    a.DmxMagentaChannel = String(cfg.roleCh.magenta || 0);
+    a.DmxYellowChannel  = String(cfg.roleCh.yellow || 0);
+    a.DmxWhiteChannel   = String(cfg.features.cmy.white || 0);
   } else if (cfg.roleCh.color) {
     a.DmxColorType = '1';
     a.DmxColorWheelChannel = String(cfg.roleCh.color);
     cfg.wheel.forEach((slot, idx) => { a['DmxColorWheelColor' + idx] = slot.color; });
     a.DmxColorWheelDelay = '0';
     cfg.wheel.forEach((slot, idx) => { a['DmxColorWheelDMX' + idx] = String(slot.dmx); });
+    addWheelFeatureAttrs(a, cfg);
   }
 
   if (cfg.roleCh.dimmer)  a.DmxDimmerChannel  = String(cfg.roleCh.dimmer);
   a.DmxFixture = cfg.modelName + i;
   if (cfg.roleCh.shutter) {
     a.DmxShutterChannel = String(cfg.roleCh.shutter);
-    a.DmxShutterOnValue = '255';
-    a.DmxShutterOpen = '1';
+    a.DmxShutterOnValue = String(cfg.features.shutter.on);
+    a.DmxShutterOpen = String(cfg.features.shutter.open);
   }
+  addFeatureAttrs(a, cfg);
   a.LayoutGroup = 'Default';
   if (cfg.roleCh.dimmer)  a.MhDimmerChannel  = String(cfg.roleCh.dimmer);
   a.NodeNames = nodeNames;
@@ -1429,7 +2499,7 @@ function buildHead(i, cfg) {
 }
 
 // Order of submodels in output matches PS1: Dimmer, Pan, Shutter, Tilt, then any others
-const SUBMODEL_ORDER = ['dimmer','pan','shutter','tilt','color','gobo','prism','prismRotate','focus','frost'];
+const SUBMODEL_ORDER = ['dimmer','pan','shutter','tilt','color','gobo','prism','prismRotate','focus','frost','zoom','iris'];
 
 function buildXmodel(cfg) {
   const subOut = [];
@@ -1491,6 +2561,7 @@ function regenerate() {
     } else {
       setStatus('Generated - ' + cfg.headCount + ' head' + (cfg.headCount === 1 ? '' : 's') + ', ' + cfg.channelCount + ' channels each, total ' + (cfg.headCount * cfg.channelCount) + ' channels.');
     }
+    renderFeatureWarnings(cfg);
     lastXml = buildXmodel(cfg);
     $('preview').textContent = lastXml;
   } catch (err) {
@@ -1585,6 +2656,18 @@ function init() {
   ['redChannel','greenChannel','blueChannel','whiteChannel'].forEach(id => {
     const el = $(id);
     if (el) el.addEventListener('change', regenerate);
+  });
+
+  const featBox = $('featureSections');
+  featBox.addEventListener('change', onFeatureChange);
+  featBox.addEventListener('click', onFeatureClick);
+  $('beamToggle').addEventListener('click', () => showBeamSettings($('featureSections').hidden));
+  $('cmyWhite').addEventListener('change', () => { features.cmy.white = parseInt($('cmyWhite').value, 10) || 0; regenerate(); });
+  $('importXlightsBtn').addEventListener('click', () => $('importXlightsFile').click());
+  $('importXlightsFile').addEventListener('change', (ev) => {
+    const file = ev.target.files[0];
+    if (file) { userHasChangedPreset = true; importXlightsFile(file); }
+    ev.target.value = '';
   });
 
   // Auto-load preset on dropdown change
@@ -1697,6 +2780,8 @@ function init() {
     const hasNonBlank = channelList.some(c => c && c !== 'Blank');
     const proceed = () => {
       channelList = channelList.map(() => 'Blank');
+      features = emptyFeatures();
+      frostIsEffectPlate = false;
       buildChannelListUI();
       updateDerived();
       buildSubmodelUI();
@@ -1823,7 +2908,10 @@ if (document.readyState === 'loading') {
     <p>The fixture is saved in this browser. To get it added to the shared preset catalog for everyone, click below. A GitHub issue will open in a new tab with all the details pre-filled &mdash; just click the green <b>CREATE</b> button at the bottom of that page.</p>
     <div class="modal-actions">
       <button type="button" id="submitGithubBtn">Open a GitHub issue (new tab)</button>
+      <button type="button" class="secondary" id="submitCopyBtn">Copy the preset text</button>
     </div>
+    <p id="submitNote" role="status" style="margin:12px 0 0;"></p>
+    <textarea id="submitText" rows="8" readonly aria-label="Preset text" style="display:none;"></textarea>
   </div>
 </div>
 

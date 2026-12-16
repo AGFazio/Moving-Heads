@@ -17,11 +17,14 @@ A short welcome dialog appears on first load with a quick-start summary. After d
 Pick a Moving Head from the preset list (or build a new one), set the number of heads, and the tool generates a ready-to-import xLights `.xmodel` file with:
 
 - One `DmxMovingHeadAdv` model per physical head (e.g. `MH1`, `MH2`, ...)
-- Per-channel "String Groups" (Dimmer, Pan, Shutter, Tilt by default; Color, Gobo, Prism, Prism Rotate, Focus, Frost optional) so you can drive the same channel across every head at once from the layout view
+- Per-channel "String Groups" (Dimmer, Pan, Shutter, Tilt by default; Color, Gobo, Prism, Prism Rotate, Focus, Frost, Zoom, Iris optional) so you can drive the same channel across every head at once from the layout view
 - A Model Group named `Group - MH ALL` containing all heads (when you have more than one)
+- Gobo, prism, zoom, iris, focus, frost, strobe range, color wheel scroll and CMY settings for the xLights preview and Moving Head effect
 - Properly mapped channel positions, pan/tilt motor parameters, color wheel slots, and head orientation
 
 > **Note on quantity:** The xLights *Advanced Moving Head* effect supports a maximum of **8 fixtures** at a time, so this tool caps **Quantity of heads** at 8.
+
+> **xLights version:** importing needs **2026.09 or newer**. The gobo, prism, zoom, iris, focus, frost, strobe range, wheel scroll and CMY settings need **2026.23 or newer**; older versions should ignore them.
 
 The output matches xLights' native `.xmodel` format — import it, place your heads in the layout, and you're done.
 
@@ -53,9 +56,32 @@ The DMX start channel always defaults to 1 in the generated file. Set the actual
 5. In **Color Properties**, choose how this Moving Head produces color:
    - **Color Wheel** — set the slot count and per-slot colors. The DMX Range field accepts either a single number (`4`) or a hyphenated range (`2-5`); ranges are averaged and rounded up.
    - **RGBW** — for LED moving heads with separate Red, Green, Blue (and optional White) LED channels. Pick the DMX channel number for each color. Set White to **0** if your fixture has no dedicated white LED (it becomes a pure RGB head).
-6. Scroll to the bottom **Save as Preset** section, enter a **Model name** (use the vendor + model, e.g. *"ADJ Vizi Hex Wash 7"*), and click **Add New Model as Preset**.
-7. In the popup, click **Open a GitHub issue (new tab)** — your fixture's full spec is pre-filled. Just click the green **CREATE** button on the GitHub page.
-8. The maintainer will merge it into the catalog. The next time anyone opens the tool, your fixture appears in the preset list for everyone — the tool fetches the live JSON catalog on every page load.
+   - **CMY** — for heads that mix color with Cyan, Magenta and Yellow channels. Set those channel types in **Channel layout**. xLights uses one color type per head.
+6. Optional: click **Set up** under **Beam Settings** to describe the gobos, prism, zoom and strobe (see [Beam settings](#beam-settings)). The heads work without this.
+7. Scroll to the bottom **Save as Preset** section, enter a **Model name** (use the vendor + model, e.g. *"ADJ Vizi Hex Wash 7"*), and click **Add New Model as Preset**.
+8. In the popup, click **Open a GitHub issue (new tab)** — your fixture's full spec is pre-filled. Just click the green **CREATE** button on the GitHub page. If the fixture has too many settings for a link, they are copied for you to paste instead.
+9. The maintainer will merge it into the catalog. The next time anyone opens the tool, your fixture appears in the preset list for everyone — the tool fetches the live JSON catalog on every page load.
+
+---
+
+## Beam settings
+
+**These are optional, and the heads work without them.** They tell xLights what each DMX value does, so its preview and the Moving Head effect can use your gobos, prism, zoom and strobe. If a preset says **Included for this head**, there is nothing to do.
+
+Otherwise, click **Set up** in the **Beam Settings** box. The sections use the same names as the model's properties in xLights, and each one appears only when the head has a channel for it.
+
+| Section | What you set |
+|---------|--------------|
+| **Shutter** | On value, and a list of ranges: closed, open, strobe, pulse, ramp up, ramp down or random, with the speed in Hz at each end |
+| **Zoom, Iris, Focus & Frost** | DMX range for each, with the beam angle or percent at each end. Focus has the point where it is sharp |
+| **Gobo Wheels** | For up to two wheels: slots (name, picture, DMX range), shake ranges and rotation ranges |
+| **Prism** | Slots (name, number of facets, in a row or not, DMX range) and rotation ranges |
+| **Color Wheel Motion** | Split colors and scroll ranges |
+
+- **Paste from manual** fills a list from lines such as `3-6 Pattern 1` or `71-77 Pattern 1 shake`. It tells you which lines it skipped.
+- **Copy from xLights...** (in **Add new Moving Head**) reads a head you already set up, from `xlights_rgbeffects.xml` or an `.xmodel`. The file is only read, never changed.
+- A preset without gobo or prism details still gets its channel numbers. Until the slots are filled in, the Moving Head effect can't pick a gobo or prism by name.
+- xLights allows 32 gobo slots, 16 shakes per wheel, 16 prism slots, one prism and 25 wheel colors. It has no setting for spinning the whole gobo wheel.
 
 ---
 
@@ -86,7 +112,7 @@ Only valid combinations are selectable: **CCW** direction grays out Left, **CW**
 
 The tool's channel-type dropdown matches the xLights `NodeNames` convention. Available types:
 
-`Blank` · `Dimmer / Intensity` · `Shutter / Strobe` · `Pan / X-axis / Horizontal` · `Pan Fine` · `Tilt / Y-axis / Vertical` · `Tilt Fine` · `Prism 1` · `Prism 2` · `Prism Rotate 1` · `Prism Rotate 2` · `Focus` · `Frost` · `Color` · `Pan & Tilt Speed` · `Lamp / Reset` · `Gobo` · `Gobo Rotate` · `Gobo Jitter`
+`Blank` · `Dimmer / Intensity` · `Shutter / Strobe` · `Pan / X-axis / Horizontal` · `Pan Fine` · `Tilt / Y-axis / Vertical` · `Tilt Fine` · `Prism 1` · `Prism 2` · `Prism Rotate 1` · `Prism Rotate 2` · `Prism Rotate Fine` · `Zoom` · `Zoom Fine` · `Iris` · `Iris Fine` · `Focus` · `Focus Fine` · `Frost` · `Frost Fine` · `Color` · `Cyan` · `Magenta` · `Yellow` · `Pan & Tilt Speed` · `Lamp / Reset` · `Lamp` · `Reset` · `Function` · `Gobo` · `Gobo Rotate` · `Gobo Rotate Fine` · `Gobo 2` · `Gobo 2 Rotate` · `Gobo 2 Rotate Fine` · `Gobo Jitter`
 
 Older preset names (e.g. `Dimming`, `Strobe`, `Color Wheel`) are automatically translated to the new names on load.
 

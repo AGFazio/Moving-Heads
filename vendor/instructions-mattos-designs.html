@@ -43,7 +43,7 @@
   <h1>Mattos Designs Builder Instructions</h1>
   <p>Create xLights moving head models for your Mattos Designs fixtures in six steps.</p>
   <a class="btn" href="xmodel-builder-mattos-designs.html">Open the Builder</a>
-  <nav class="jump"><a href="#before-you-start">Before you start</a><a href="#step-1">Step 1</a><a href="#step-2">Step 2</a><a href="#step-3">Step 3</a><a href="#step-4">Step 4</a><a href="#step-5">Step 5</a><a href="#step-6">Step 6</a><a href="#then-in-xlights">Then, in xLights</a></nav>
+  <nav class="jump"><a href="#before-you-start">Before you start</a><a href="#step-1">Step 1</a><a href="#step-2">Step 2</a><a href="#step-3">Step 3</a><a href="#step-4">Step 4</a><a href="#step-5">Step 5</a><a href="#optional">Optional</a><a href="#step-6">Step 6</a><a href="#then-in-xlights">Then, in xLights</a></nav>
 </header>
 <main>
 
@@ -56,7 +56,7 @@
       <li>The <code>MH Dimmer</code>, <code>MH Pan</code>, <code>MH Shutter</code> and <code>MH Tilt</code> string groups (and any other <code>MH</code> string groups)</li>
       <li><code>Group - MH ALL</code></li>
     </ul>
-    <p>You also need <b>xLights 2026.09 or newer</b>. Earlier versions can't import multi-model <code>.xmodel</code> files.</p>
+    <p>You also need <b>xLights 2026.09 or newer</b>. Earlier versions can't import multi-model <code>.xmodel</code> files. The gobo, prism, focus, frost and strobe settings need <b>2026.23 or newer</b>.</p>
   </div>
 
   <div class="card" id="step-1">
@@ -74,10 +74,10 @@
   <div class="card" id="step-3">
     <span class="tag">Step 3</span>
     <h2>String Groups</h2>
-    <p>String Groups let you control one function (such as Dimmer) on every head from a single place.</p>
+    <p>A String Group is one row that sets the same channel on every head by hand.</p>
     <ul>
-      <li>Leave <b>Dimmer, Shutter, Pan and Tilt</b> checked. They are the most commonly used.</li>
-      <li>Tick any extras you want (such as Color, Gobo, Prism, Focus or Frost). Only functions your fixture has are listed.</li>
+      <li>Leave <b>Dimmer, Shutter, Pan and Tilt</b> checked. They are the ones most people use.</li>
+      <li>Most people can leave the others (such as Color, Gobo or Zoom) unticked. Only functions your fixture has are listed.</li>
     </ul>
   </div>
 
@@ -95,6 +95,12 @@
     <span class="tag">Step 5</span>
     <h2>Tilt motor parameters</h2>
     <p>Tick <b>Mount &rarr; Upside Down</b> if your fixtures are hung upside down (for example from a truss or roof). Leave it unticked for heads sitting on the ground.</p>
+  </div>
+
+  <div class="card" id="optional">
+    <span class="tag">Optional</span>
+    <h2>Beam settings</h2>
+    <p>You can skip this. Your heads will work without it. These settings tell xLights what your gobo, prism, zoom and strobe values do, so the preview and the Moving Head effect can use them. If the page says <b>Included for this head</b>, there is nothing to do. Otherwise, click <b>Set up</b> and enter them from your manual.</p>
   </div>
 
   <div class="card" id="step-6">

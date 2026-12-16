@@ -84,6 +84,9 @@ const darkTheme = `
   .head-radio:has(input:checked) { border-color: ${gold}; background: rgba(${pr},0.25); }
   input[type="radio"], input[type="checkbox"] { accent-color: ${args.green || '#22c55e'}; }
   summary, .pane-title, .help-btn { color: ${gold}; }
+  .feat-body h4 { color: ${gold}; }
+  .feat { border-top-color: #2a2d5a; }
+  .feat-summary, .feat-head, .feat-num, .feat-body h4 span, .feat-body h5 span, .feat-unit span { color: #b4b9dc; }
   pre.preview { background: #0d0d20; border-color: #2a2d5a; }
   .modal-box { background: #14142b; border: 1px solid #2a2d5a; border-top: 4px solid ${gold}; border-radius: 6px; }
   .modal-box h3 { color: ${gold}; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -124,6 +127,9 @@ const lightTheme = `
   .head-radio:has(input:checked) { border-color: #232323; background: #f2f2f2; }
   input[type="radio"], input[type="checkbox"] { accent-color: ${args.green || '#22c55e'}; }
   summary, .pane-title { color: #171717; }
+  .feat-body h4, .feat-body h5, .feat-check { color: #171717; }
+  .feat { border-top-color: #e3e3e3; }
+  .feat-summary, .feat-head, .feat-num, .feat-body h4 span, .feat-body h5 span, .feat-unit span { color: #5c5c5c; }
   pre.preview { background: #f2f2f2; border-color: #dfe3e8; color: #232323; }
   .status { color: #15803d; }
   .modal-box { background: #ffffff; border: 1px solid #dfe3e8; border-top: 4px solid #e02424; border-radius: 4px; }
@@ -210,7 +216,7 @@ let instr = `<!DOCTYPE html>
       <li>The <code>MH Dimmer</code>, <code>MH Pan</code>, <code>MH Shutter</code> and <code>MH Tilt</code> string groups (and any other <code>MH</code> string groups)</li>
       <li><code>Group - MH ALL</code></li>
     </ul>
-    <p>You also need <b>xLights 2026.09 or newer</b>. Earlier versions can't import multi-model <code>.xmodel</code> files.</p>
+    <p>You also need <b>xLights 2026.09 or newer</b>. Earlier versions can't import multi-model <code>.xmodel</code> files. The gobo, prism, focus, frost and strobe settings need <b>2026.23 or newer</b>.</p>
   </div>
 
   <div class="card">
@@ -228,10 +234,10 @@ let instr = `<!DOCTYPE html>
   <div class="card">
     <span class="tag">Step 3</span>
     <h2>String Groups</h2>
-    <p>String Groups let you control one function (such as Dimmer) on every head from a single place.</p>
+    <p>A String Group is one row that sets the same channel on every head by hand.</p>
     <ul>
-      <li>Leave <b>Dimmer, Shutter, Pan and Tilt</b> checked. They are the most commonly used.</li>
-      <li>Tick any extras you want (such as Color, Gobo, Prism, Focus or Frost). Only functions your fixture has are listed.</li>
+      <li>Leave <b>Dimmer, Shutter, Pan and Tilt</b> checked. They are the ones most people use.</li>
+      <li>Most people can leave the others (such as Color, Gobo or Zoom) unticked. Only functions your fixture has are listed.</li>
     </ul>
   </div>
 
@@ -249,6 +255,12 @@ let instr = `<!DOCTYPE html>
     <span class="tag">Step 5</span>
     <h2>Tilt motor parameters</h2>
     <p>Tick <b>Mount &rarr; Upside Down</b> if your fixtures are hung upside down (for example from a truss or roof). Leave it unticked for heads sitting on the ground.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">Optional</span>
+    <h2>Beam settings</h2>
+    <p>You can skip this. Your heads will work without it. These settings tell xLights what your gobo, prism, zoom and strobe values do, so the preview and the Moving Head effect can use them. If the page says <b>Included for this head</b>, there is nothing to do. Otherwise, click <b>Set up</b> and enter them from your manual.</p>
   </div>
 
   <div class="card">
