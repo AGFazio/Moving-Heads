@@ -4004,16 +4004,17 @@ function applyPreset(p, opts) {
     if ($('tiltUpsideDown')) $('tiltUpsideDown').checked = !!p.tilt_motor.reverse;
     // Tilt orient values are derived from tilt range; nothing to set here.
   }
-  // Restore color wheel slots if the preset carries them
-  if (Array.isArray(p.color_wheel) && p.color_wheel.length) {
-    if ($('wheelSlots')) $('wheelSlots').value = String(p.color_wheel.length);
-    buildWheelUI();
-    p.color_wheel.forEach((slot, i) => {
-      const c = $('wc_' + i), d = $('wd_' + i);
-      if (c && slot.color) c.value = slot.color;
-      if (d && slot.dmx != null) d.value = String(slot.dmx);
-    });
-  }
+  // Always replace the wheel, so a head without one doesn't keep the last head's colors. If its colors aren't
+  // known it gets open white only. RGBW and CMY heads get the starter rows, in case the type is switched.
+  const wheel = (Array.isArray(p.color_wheel) && p.color_wheel.length) ? p.color_wheel
+    : (p.color_type === 'rgbw' || p.color_type === 'cmyw') ? DEFAULT_WHEEL : [{ color: '#ffffff', dmx: 0 }];
+  if ($('wheelSlots')) $('wheelSlots').value = String(wheel.length);
+  buildWheelUI();
+  wheel.forEach((slot, i) => {
+    const c = $('wc_' + i), d = $('wd_' + i);
+    if (c && slot.color) c.value = slot.color;
+    if (d && slot.dmx != null) d.value = String(slot.dmx);
+  });
   // Restore color type (wheel | rgbw | cmyw). Default to wheel for old presets without the field.
   const ctype = (p.color_type === 'rgbw' || p.color_type === 'cmyw') ? p.color_type : 'wheel';
   const ctRadio = document.querySelector('input[name="colorType"][value="' + ctype + '"]');
