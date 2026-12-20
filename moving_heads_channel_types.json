@@ -7867,6 +7867,108 @@
         "blue": 10,
         "white": 11
       }
+    },
+    {
+      "name": "Beam 7R 230",
+      "channels": [
+        "Color",
+        "Shutter / Strobe",
+        "Dimmer / Intensity",
+        "Gobo",
+        "Prism 1",
+        "Prism Rotate 1",
+        "Prism 2",
+        "Frost",
+        "Focus",
+        "Pan / X-axis / Horizontal",
+        "Pan Fine",
+        "Tilt / Y-axis / Vertical",
+        "Tilt Fine",
+        "Blank",
+        "Reset",
+        "Lamp"
+      ],
+      "pan_motor": {
+        "min_limit": -180,
+        "max_limit": 180,
+        "range_of_motion": 540,
+        "reverse": 1,
+        "orient_home": 270,
+        "orient_zero": 0
+      },
+      "tilt_motor": {
+        "min_limit": -180,
+        "max_limit": 180,
+        "range_of_motion": 180,
+        "reverse": 0,
+        "orient_home": 90,
+        "orient_zero": 0
+      },
+      "color_type": "wheel",
+      "color_wheel": [
+        {
+          "color": "#ffffff",
+          "dmx": "0"
+        },
+        {
+          "color": "#ff0000",
+          "dmx": "8"
+        },
+        {
+          "color": "#ffff00",
+          "dmx": "17"
+        },
+        {
+          "color": "#0000ff",
+          "dmx": "25"
+        },
+        {
+          "color": "#00ff00",
+          "dmx": "33"
+        },
+        {
+          "color": "#ffffff",
+          "dmx": "41"
+        },
+        {
+          "color": "#4f4fff",
+          "dmx": "49"
+        },
+        {
+          "color": "#b000ff",
+          "dmx": "57"
+        },
+        {
+          "color": "#ffff80",
+          "dmx": "65"
+        },
+        {
+          "color": "#8000ff",
+          "dmx": "73"
+        },
+        {
+          "color": "#0000ff",
+          "dmx": "81"
+        },
+        {
+          "color": "#cc7f32",
+          "dmx": "87"
+        },
+        {
+          "color": "#00ff00",
+          "dmx": "97"
+        },
+        {
+          "color": "#ffffff",
+          "dmx": "105"
+        }
+      ],
+      "rgbw": {
+        "red": 0,
+        "green": 0,
+        "blue": 0,
+        "white": 0
+      }
     }
   ],
   "channel_types": [
