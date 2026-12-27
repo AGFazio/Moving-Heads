@@ -564,7 +564,7 @@ const DEFAULT_WHEEL = [
   { color: '#c0c0c0', dmx: 105 },
 ];
 
-// 24 built-in fixture presets - mirrors moving_heads_channel_types.json on GitHub
+// 25 built-in fixture presets - mirrors moving_heads_channel_types.json on GitHub
 let BUILTIN_PRESETS = [
   {
     "name": "Mattos BM380 14ch",
@@ -3775,8 +3775,11 @@ function applyColorTypeUI() {
 /* ===== Pan orientation logic ===== */
 const ORIENT_MAP = {
   1: { right: { zero: 0,   home: 270 }, front: { zero: 270, home: 0 }, back: { zero: 90,  home: 180 } },
-  0: { left:  { zero: 180, home: 270 }, front: { zero: 90,  home: 0 }, back: { zero: 270, home: 90  } },
+  0: { left:  { zero: 180, home: 270 }, front: { zero: 270, home: 0 }, back: { zero: 90,  home: 180 } },
 };
+// Before 2026-12-27 CW Front and Back used these pairs, which point the head the wrong way in xLights.
+// Recognise them in copied models so the right choice is picked and the values get corrected.
+const ORIENT_OLD_CW = { front: { zero: 90, home: 0 }, back: { zero: 270, home: 90 } };
 const ORIENT_ROT = { right: 0, front: 90, left: 180, back: 270 };
 
 function getSelectedOrient() {
@@ -3826,8 +3829,11 @@ function syncOrientationFromPreset() {
   const home = parseInt($('panOrientHome').value, 10);
   const table = ORIENT_MAP[dir] || {};
   let found = null;
-  for (const k in table) {
-    if (table[k].zero === zero && table[k].home === home) { found = k; break; }
+  for (const t of (dir === 0) ? [table, ORIENT_OLD_CW] : [table]) {
+    for (const k in t) {
+      if (t[k].zero === zero && t[k].home === home) { found = k; break; }
+    }
+    if (found) break;
   }
   if (!found) found = (dir === 1) ? 'right' : 'left';
   const radio = document.querySelector('input[name="panOrient"][value="' + found + '"]');
