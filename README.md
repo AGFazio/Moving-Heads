@@ -118,6 +118,29 @@ Older preset names (e.g. `Dimming`, `Strobe`, `Color Wheel`) are automatically t
 
 ---
 
+## Claude skill: design moving-head effects for a song
+
+`mh-choreography` is a skill for [Claude Code](https://claude.com/claude-code). With a song open in xLights, ask Claude to "do the heads" and it designs moving-head effects that follow the song's beats and sections. It has a library of 43 named looks (fans, waves, scissors, circles, figure eights and more) and can draw any of them as a preview video.
+
+**You need**
+
+- Claude Code, and Python 3.12 or newer with two add-ons: `pip install numpy pillow`
+- `ffmpeg` for the preview videos
+- For putting effects in a sequence: a recent xLights (built with 2026.24.1) with the sequence open, and a beat timing track
+
+**Set up**
+
+1. Clone this repo and start Claude Code in its folder. It finds the skill by itself.
+2. Try the looks, without xLights or real heads: `python scripts/mh_preview.py looks.mp4 --looks "wave,scissors"`
+3. Tell the skill about your heads. The default is four heads named `MH1` to `MH4` in a group named `GRP - ALL MOVING HEADS`. For other names, channels or numbers of heads, ask Claude to add your rig, or see [Add a rig](.claude/skills/mh-choreography/CONTRIBUTING.md#add-a-rig).
+4. Work on a copy of a sequence first. xLights asks you to approve the changes, they can be undone, and the skill never saves for you.
+
+**Not tried in xLights yet:** the round and curved looks (circles, chasing circles, figure eights, rainbow arcs, own move) pass the tests and preview well, but have not been checked in xLights or on real heads.
+
+New looks are welcome: one look is one short function. See [Adding to the moving-head skill](.claude/skills/mh-choreography/CONTRIBUTING.md).
+
+---
+
 ## Files in this repo
 
 | File | Purpose |
@@ -125,6 +148,10 @@ Older preset names (e.g. `Dimming`, `Strobe`, `Color Wheel`) are automatically t
 | `xmodel-builder.html` | The web tool itself. Open in any browser. |
 | `moving_heads_channel_types.json` | Live catalog of all known Moving Heads. The tool fetches this on every page load — updates here flow to everyone instantly. |
 | `gen_xmodel.ps1` | Legacy PowerShell script (predecessor of the web tool, kept for reference). |
+| `.claude/skills/mh-choreography/` | The moving-head design skill: instructions, contributor guide and license. |
+| `scripts/mh_*.py`, `scripts/mh_specs/` | The skill's tools, its library of looks and an example song. |
+| `docs/mh-style-guide.md` | What makes moving heads look good, used by the skill. |
+| `tests/` | Tests for the skill: `python -m pytest tests`. |
 | `README.md` | This file. |
 
 ---
@@ -157,3 +184,5 @@ The tool is a single `xmodel-builder.html` file — no build step, no dependenci
 ## License
 
 See the repository's LICENSE file (if present).
+
+The `mh-choreography` skill (its folder, `scripts/mh_*.py`, `scripts/mh_specs/`, `docs/mh-style-guide.md` and `tests/test_mh_choreo.py`) was built in [xlights-mcp-server](https://github.com/derwin12/xlights-mcp-server) and is shared under that project's [MIT license](.claude/skills/mh-choreography/LICENSE).

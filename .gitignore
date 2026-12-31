@@ -1,1 +1,4 @@
 .claude/settings.local.json
+scripts/mh_specs/local/
+__pycache__/
+.pytest_cache/
